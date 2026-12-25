@@ -2898,13 +2898,14 @@ License: MIT License
           if (audio.ctx.state === "suspended") audio.ctx.resume();
           return audio.ctx;
         }
-        function stopBgm() {
+        function stopBgm(keepStreamDest) {
           audio.sources.forEach(function (s) {
             try { s.stop(); } catch (e) { /* 停止済み */ }
           });
           audio.sources = [];
           audio.endsAt = 0;
-          if (audio.streamDest && audio.master) {
+          // 書き出し中は録画用ストリームへの接続を切らない（切ると音声トラックが死ぬ）
+          if (!keepStreamDest && audio.streamDest && audio.master) {
             try { audio.master.disconnect(audio.streamDest); } catch (e) { /* 未接続 */ }
             audio.streamDest = null;
           }
@@ -2916,10 +2917,10 @@ License: MIT License
           { root: 98.0,  tones: [196.0, 233.08, 293.66] },   // Gm
           { root: 55.0,  tones: [110.0, 138.59, 164.81] }    // A
         ];
-        function scheduleBgm(duration, offset) {
+        function scheduleBgm(duration, offset, keepStreamDest) {
           var ctx = ensureAudio();
           if (!ctx) return;
-          stopBgm();
+          stopBgm(keepStreamDest);
           var t0 = ctx.currentTime + 0.06;
           audio.endsAt = t0 + (duration - offset) + 1.6;
           var barLen = duration / 4;
@@ -2999,6 +3000,7 @@ License: MIT License
           }
         }
         function startPlayback() {
+          if (state.exporting) return; // 書き出し中は再生・BGM操作で録画を乱さない
           if (state.mode === "fluid" && !state.fluidReady) {
             setStatus("先に攪拌の計算が終わるまで待ってください", "bad");
             return;
@@ -3036,24 +3038,59 @@ License: MIT License
         }
 
         // ---------- 動画書き出し（720×1280、BGM付き） ----------
-        function pickMime() {
+        // 形式候補を isTypeSupported で実際に使えるものだけに絞る。
+        // 注意: avc1.42E01E（Baseline Level 3.0）は 720×1280 を符号化できず、
+        // isTypeSupported が true でも 0KB の空ファイルになる環境があるため使わない。
+        // High Profile Level 4.0（avc1.640028）なら 720×1280@30 を符号化できる。
+        function mimeCandidates(withAudio) {
           if (typeof MediaRecorder === "undefined") return null;
-          var candidates = [
-            "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+          var all = withAudio ? [
+            "video/mp4;codecs=avc1.640028,mp4a.40.2",
             "video/mp4",
             "video/webm;codecs=vp9,opus",
             "video/webm;codecs=vp8,opus",
             "video/webm"
+          ] : [
+            "video/mp4;codecs=avc1.640028",
+            "video/mp4",
+            "video/webm;codecs=vp9",
+            "video/webm;codecs=vp8",
+            "video/webm"
           ];
-          for (var i = 0; i < candidates.length; i++) {
-            if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i];
-          }
-          return "";
+          return all.filter(function (m) {
+            try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; }
+          });
+        }
+        function formatLabel(mime) {
+          if (!mime) return "自動形式";
+          return mime.indexOf("mp4") >= 0 ? "MP4" : "WebM";
+        }
+        // 書き出したBlobが実際に再生できるか（メタデータが読めるか）を確かめる。
+        // ここで作るURLは検証専用で、ダウンロード用URLとは別物。
+        function validateBlob(blob, cb) {
+          var v = document.createElement("video");
+          var url = URL.createObjectURL(blob);
+          var done = false;
+          var finish = function (ok) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            v.removeAttribute("src");
+            try { v.load(); } catch (e) { /* 無視 */ }
+            URL.revokeObjectURL(url);
+            cb(ok);
+          };
+          var timer = setTimeout(function () { finish(false); }, 4000);
+          v.muted = true;
+          v.preload = "metadata";
+          v.onloadedmetadata = function () { finish(v.videoWidth > 0 && v.videoHeight > 0); };
+          v.onerror = function () { finish(false); };
+          v.src = url;
         }
         function exportVideo() {
           if (state.exporting) return;
-          var mime = pickMime();
-          if (mime === null) {
+          if (typeof MediaRecorder === "undefined" ||
+              typeof HTMLCanvasElement.prototype.captureStream !== "function") {
             setStatus("この端末のブラウザは動画書き出し（MediaRecorder）に対応していません", "bad");
             return;
           }
@@ -3063,68 +3100,158 @@ License: MIT License
             state.exporting = true;
             els.exportBtn.disabled = true;
             els.download.hidden = true;
-            var out = document.createElement("canvas");
-            out.width = 720; out.height = 1280;
-            var octx = out.getContext("2d");
-            var stream = out.captureStream(30);
-            if (state.bgmEnabled) {
-              var ctx = ensureAudio();
-              if (ctx) {
-                audio.streamDest = ctx.createMediaStreamDestination();
-                audio.master.connect(audio.streamDest);
-                audio.streamDest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
-              }
-            }
-            var recorder;
-            try {
-              recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined);
-            } catch (e) {
+            var ctx = state.bgmEnabled ? ensureAudio() : null;
+            var withAudio = !!ctx;
+            var candidates = mimeCandidates(withAudio);
+            if (!candidates.length) candidates = [""]; // ブラウザ既定形式に任せる
+            var dur = durationSec();
+
+            var finishAll = function () {
               state.exporting = false;
               els.exportBtn.disabled = false;
-              stopBgm();
-              setStatus("動画書き出しを開始できませんでした：" + e.message, "bad");
-              return;
-            }
-            var chunks = [];
-            recorder.ondataavailable = function (ev) { if (ev.data.size) chunks.push(ev.data); };
-            recorder.onstop = function () {
-              stopBgm();
-              state.exporting = false;
-              els.exportBtn.disabled = false;
-              var type = recorder.mimeType || mime || "video/webm";
-              var ext = type.indexOf("mp4") >= 0 ? "mp4" : "webm";
-              var blob = new Blob(chunks, { type: type });
-              var url = URL.createObjectURL(blob);
-              els.download.href = url;
-              els.download.download = "kono-e-nanda-" + state.mode + "." + ext;
-              els.download.textContent = "書き出した動画をダウンロード（" + ext.toUpperCase() + "、" +
-                (blob.size / 1024 / 1024).toFixed(1) + " MB）";
-              els.download.hidden = false;
-              setStatus("書き出し完了。下のボタンからダウンロードできます", "good");
               state.progress = 1;
               syncScrub();
               drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, 1);
             };
-            var dur = durationSec();
-            drawScene(octx, 720, 1280, 0);
-            recorder.start(250);
-            if (state.bgmEnabled) scheduleBgm(dur, 0);
-            var started = performance.now();
-            var last = 0;
-            var frame = function (now) {
-              var p = clamp((now - started) / 1000 / dur, 0, 1);
-              if (now - last >= 1000 / 30 || p >= 1) {
-                last = now;
+            var failAll = function (msg) {
+              finishAll();
+              els.download.hidden = true;
+              setStatus(msg, "bad");
+            };
+
+            // 1形式ぶん録画する。空Blob・再生不可なら呼び出し側が次の形式で再試行する。
+            var recordOnce = function (mime, onDone, onError) {
+              var out = document.createElement("canvas");
+              out.width = 720; out.height = 1280;
+              // captureStream のフレーム供給を確実にするため、画面外でもDOMに置く
+              out.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1;";
+              out.setAttribute("aria-hidden", "true");
+              document.body.appendChild(out);
+              var octx = out.getContext("2d");
+              drawScene(octx, 720, 1280, 0);
+              var stream = out.captureStream(30);
+              if (withAudio) {
+                audio.streamDest = ctx.createMediaStreamDestination();
+                audio.master.connect(audio.streamDest);
+                audio.streamDest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
+              }
+              var recorder;
+              try {
+                recorder = new MediaRecorder(stream, mime ? {
+                  mimeType: mime, videoBitsPerSecond: 6000000, audioBitsPerSecond: 128000
+                } : undefined);
+              } catch (e) {
+                stopBgm();
+                if (out.parentNode) out.parentNode.removeChild(out);
+                onError(e);
+                return;
+              }
+              var chunks = [];
+              var settled = false;
+              recorder.ondataavailable = function (ev) {
+                if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+              };
+              recorder.onerror = function (ev) {
+                if (settled) return;
+                settled = true;
+                clearInterval(frameTimer);
+                stopBgm();
+                if (out.parentNode) out.parentNode.removeChild(out);
+                onError((ev && ev.error) || new Error("録画エラー"));
+              };
+              recorder.onstop = function () {
+                if (settled) return;
+                settled = true;
+                clearInterval(frameTimer);
+                stopBgm();
+                var type = recorder.mimeType || mime || "video/webm";
+                var blob = new Blob(chunks, { type: type });
+                stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) { /* 無視 */ } });
+                if (out.parentNode) out.parentNode.removeChild(out);
+                onDone(blob, type);
+              };
+              drawScene(octx, 720, 1280, 0);
+              recorder.start(250); // timeslice指定でchunkを確実に集める
+              // keepStreamDest=true: BGM予約が録画用音声接続を切らないようにする
+              if (withAudio) scheduleBgm(dur, 0, true);
+              var started = performance.now();
+              var stopping = false;
+              // rAFはタブが隠れると止まるため、描画ループはsetIntervalで回し続ける
+              var frameTimer = setInterval(function () {
+                var p = clamp((performance.now() - started) / 1000 / dur, 0, 1);
                 drawScene(octx, 720, 1280, p);
                 state.progress = p;
                 syncScrub();
                 drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, p);
-                setStatus("動画を書き出し中… " + Math.round(p * 100) + "%（720×1280）", "");
-              }
-              if (p < 1) requestAnimationFrame(frame);
-              else setTimeout(function () { recorder.stop(); }, 350);
+                setStatus("動画を書き出し中… " + Math.round(p * 100) + "%（720×1280、" +
+                  formatLabel(mime) + "）", "");
+                if (p >= 1 && !stopping) {
+                  stopping = true;
+                  clearInterval(frameTimer);
+                  drawScene(octx, 720, 1280, 1);
+                  setTimeout(function () {
+                    if (recorder.state !== "inactive") {
+                      try { recorder.requestData(); } catch (e) { /* 無視 */ }
+                      recorder.stop();
+                    }
+                  }, 400);
+                }
+              }, 1000 / 30);
             };
-            requestAnimationFrame(frame);
+
+            var attempt = function (idx) {
+              var mime = candidates[idx];
+              recordOnce(mime, function (blob, type) {
+                var retryOrFail = function (reason) {
+                  if (idx + 1 < candidates.length) {
+                    setStatus(formatLabel(mime) + "では" + reason + "ため、" +
+                      formatLabel(candidates[idx + 1]) + "で書き出し直します…", "gold");
+                    attempt(idx + 1);
+                  } else {
+                    failAll("動画を書き出せませんでした（" + reason + "）。BGMをOFFにするか、別のブラウザでお試しください");
+                  }
+                };
+                // 6〜15秒の動画が10KB未満なら符号化失敗（0KB含む）とみなす
+                if (!blob || blob.size < 10240) {
+                  retryOrFail("空のファイルになった");
+                  return;
+                }
+                validateBlob(blob, function (playable) {
+                  if (!playable) {
+                    retryOrFail("再生できるファイルにならなかった");
+                    return;
+                  }
+                  var ext = type.indexOf("mp4") >= 0 ? "mp4" : "webm";
+                  var url = URL.createObjectURL(blob);
+                  // ダウンロード用URLはrevokeしない（クリック直後のrevokeが0KB化の典型例）。
+                  // リンクは画面に残し、実ファイルサイズを表示する。
+                  state.downloadUrl = url;
+                  els.download.href = url;
+                  els.download.download = "kono-e-nanda-" + state.mode + "." + ext;
+                  els.download.textContent = "書き出した動画をダウンロード（" + ext.toUpperCase() + "、" +
+                    (blob.size / 1024 / 1024).toFixed(2) + " MB）";
+                  els.download.hidden = false;
+                  finishAll();
+                  setStatus("書き出し完了（" + ext.toUpperCase() + "、" +
+                    (blob.size / 1024 / 1024).toFixed(2) + " MB）。下のボタンからダウンロードできます", "good");
+                });
+              }, function (err) {
+                if (idx + 1 < candidates.length) {
+                  setStatus(formatLabel(mime) + "で録画を開始できなかったため、" +
+                    formatLabel(candidates[idx + 1]) + "で書き出し直します…", "gold");
+                  attempt(idx + 1);
+                } else {
+                  failAll("動画書き出しを開始できませんでした：" + (err && err.message ? err.message : err));
+                }
+              });
+            };
+
+            // AudioContextが止まっていると音声トラックが無音になるので、再開を待ってから録る
+            if (ctx && ctx.state === "suspended" && ctx.resume) {
+              ctx.resume().then(function () { attempt(0); }, function () { attempt(0); });
+            } else {
+              attempt(0);
+            }
           };
           if (state.mode === "fluid" && !state.fluidReady) {
             setStatus("攪拌を計算してから書き出します…", "");
@@ -3229,6 +3356,7 @@ License: MIT License
             if (state.mode === "fourier") updateFourierInfo();
           });
           els.bgm.addEventListener("click", function () {
+            if (state.exporting) return;
             if (state.bgmEnabled && audio.ctx && audio.ctx.currentTime < (audio.endsAt || 0)) {
               stopBgm();
               state.bgmEnabled = false;
