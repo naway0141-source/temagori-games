@@ -1,0 +1,3421 @@
+<!doctype html>
+<!--
+Title: Temagori Games / Kono E Nanda Workshop
+Author: Yukinari NAWA & GEMINI & MUSE
+Created: 2026
+License: MIT License
+-->
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>てまごりゲーム集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg-top: #dfeaf6;
+        --bg-bottom: #f4ecd9;
+        --ink: #22304a;
+        --ink-soft: #55648a;
+        --card-bg: rgba(255, 255, 255, 0.82);
+        --card-border: rgba(60, 90, 150, 0.22);
+        --card-shadow: 0 10px 28px rgba(50, 70, 120, 0.14);
+        --accent: #b97e10;
+        --accent-ink: #7a5200;
+        --chip-bg: rgba(70, 100, 170, 0.1);
+        --star: #ffffff;
+        --play: #1d6fb8;
+        --thumb-meteor-a: #16295e;
+        --thumb-meteor-b: #33549c;
+        --thumb-terrain-a: #123c2a;
+        --thumb-terrain-b: #3f8f5f;
+        --thumb-bug-a: #0b2016;
+        --thumb-bug-b: #1a3d27;
+        --thumb-soon-a: #3c4152;
+        --thumb-soon-b: #5b6178;
+        --badge-tama: #b97e10;
+        --badge-gemini: #1d6fb8;
+        --badge-soon: #6a7288;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-top: #04061a;
+          --bg-bottom: #0d1d42;
+          --ink: #eaf2ff;
+          --ink-soft: #a9bde4;
+          --card-bg: rgba(10, 18, 40, 0.78);
+          --card-border: rgba(160, 190, 255, 0.28);
+          --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+          --accent: #ffe9a8;
+          --accent-ink: #ffe9a8;
+          --chip-bg: rgba(140, 175, 255, 0.14);
+          --play: #8fd8ff;
+          --badge-tama: #8a5f00;
+          --badge-gemini: #14507f;
+          --badge-soon: #454c61;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+        min-height: 100vh;
+      }
+      #bg {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      }
+      main {
+        position: relative; z-index: 1;
+        max-width: 980px; margin: 0 auto;
+        padding: 44px 20px 36px;
+      }
+      header { text-align: center; margin-bottom: 36px; }
+      header h1 {
+        font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+        font-weight: 800;
+        margin: 0 0 6px;
+        font-size: clamp(28px, 6vw, 42px);
+        letter-spacing: 0.08em;
+      }
+      header .sub {
+        color: var(--ink-soft);
+        letter-spacing: 0.4em;
+        font-size: clamp(10px, 2.4vw, 13px);
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      header p {
+        color: var(--ink-soft);
+        margin: 0;
+        line-height: 1.9;
+        font-size: 15px;
+      }
+      .grid {
+        display: grid; gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      }
+      .card {
+        display: flex; flex-direction: column;
+        text-decoration: none; color: inherit;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 14px; overflow: hidden;
+        box-shadow: var(--card-shadow);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        transition: transform 0.18s ease, border-color 0.18s ease;
+        min-height: 44px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      a.card:hover, a.card:focus-visible {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        outline: none;
+      }
+      a.card:active {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+      }
+      .card.soon { opacity: 0.78; }
+      .thumb {
+        height: 138px; flex: none;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .thumb svg { width: 100%; height: 100%; display: block; }
+      .body {
+        padding: 16px 18px 18px;
+        display: flex; flex-direction: column; gap: 8px; flex: 1;
+      }
+      .body h2 {
+        font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+        margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.03em;
+      }
+      .body p {
+        margin: 0; color: var(--ink-soft);
+        font-size: 14px; line-height: 1.85; flex: 1;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chip {
+        font-size: 11.5px; font-weight: 700;
+        background: var(--chip-bg); color: var(--ink-soft);
+        border-radius: 999px; padding: 3px 9px;
+        white-space: nowrap;
+      }
+      .meta {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-top: 4px; gap: 8px;
+      }
+      .author {
+        font-size: 12px; font-weight: 700; color: #fff;
+        border-radius: 999px; padding: 4px 11px; white-space: nowrap;
+      }
+      .author.tama { background: var(--badge-tama); }
+      .author.gemini { background: var(--badge-gemini); }
+      .author.none { background: var(--badge-soon); }
+      .play { color: var(--play); font-weight: 700; font-size: 14px; white-space: nowrap; }
+      footer {
+        text-align: center; color: var(--ink-soft);
+        font-size: 12.5px; margin-top: 44px; line-height: 2;
+      }
+      footer a {
+        color: var(--play); font-weight: 700;
+        display: inline-block; padding: 6px 4px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        a.card { transition: none; }
+        a.card:hover, a.card:active { transform: none; }
+      }
+          /* ===== この絵なんだ？工房（内蔵・遅延初期化） ===== */
+      [hidden] { display: none !important; }
+      body.ws-open main { max-width: 1120px; }
+      body.ws-open main > header,
+      body.ws-open main > .grid,
+      body.ws-open main > footer { display: none; }
+      #workshop {
+        background: rgba(8, 12, 30, 0.94);
+        color: #eef3fb;
+        border: 1px solid rgba(160, 190, 255, 0.3);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+      }
+      .ws-topbar {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+        margin-bottom: 14px;
+      }
+      .ws-topbar h2 {
+        font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
+        margin: 0; font-size: clamp(22px, 4vw, 30px); letter-spacing: 0.04em;
+      }
+      .ws-topbar p { margin: 2px 0 0; color: #a9bde4; font-size: 13.5px; line-height: 1.7; }
+      .ws-btn {
+        background: #16213f; color: #eef3fb;
+        border: 1px solid #33477a; border-radius: 10px;
+        padding: 9px 14px; font-size: 14px; font-weight: 700;
+        cursor: pointer; min-height: 44px;
+        font-family: inherit;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .ws-btn:hover, .ws-btn:focus-visible { border-color: #8fd8ff; outline: none; }
+      .ws-btn.primary { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; }
+      .ws-btn.warn { background: rgba(245, 185, 66, 0.18); border-color: #f5b942; }
+      .ws-btn.active { background: rgba(245, 185, 66, 0.25); border-color: #f5b942; color: #fff8e6; }
+      .ws-btn:disabled { opacity: 0.5; cursor: default; }
+      .ws-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      .ws-tabs .ws-btn { flex: 1 1 180px; font-size: 15px; }
+      .ws-layout {
+        display: grid; gap: 18px;
+        grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+        align-items: start;
+      }
+      @media (max-width: 820px) {
+        .ws-layout { grid-template-columns: minmax(0, 1fr); }
+        #workshop { padding: 14px 12px; }
+      }
+      .ws-stage { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+      #wsCanvas {
+        width: 100%; max-width: 420px; margin: 0 auto;
+        aspect-ratio: 9 / 16; display: block;
+        border-radius: 14px; border: 1px solid #33477a; background: #101736;
+      }
+      .ws-transport { display: flex; flex-wrap: wrap; gap: 8px; }
+      .ws-transport .ws-btn { flex: 1 1 auto; }
+      #wsScrub { width: 100%; accent-color: #38bdf8; min-height: 32px; }
+      .ws-status {
+        background: #101a36; border: 1px solid #2a3c68; border-radius: 12px;
+        padding: 10px 14px; font-size: 14px; font-weight: 700; color: #c7d2fe;
+        text-align: center; min-height: 44px;
+        display: flex; align-items: center; justify-content: center;
+        line-height: 1.6;
+      }
+      .ws-status.good { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.6); }
+      .ws-status.bad { color: #fda4af; border-color: rgba(251, 113, 133, 0.6); }
+      .ws-status.gold { color: #fcd34d; border-color: rgba(245, 185, 66, 0.6); }
+      .ws-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .ws-choice { font-size: 16px; padding: 12px 8px; }
+      .ws-choice.correct { border-color: #34d399; background: rgba(52, 211, 153, 0.25); }
+      .ws-choice.wrong { border-color: #fb7185; background: rgba(251, 113, 133, 0.25); }
+      .ws-controls { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+      .ws-card {
+        background: #101a36; border: 1px solid #2a3c68; border-radius: 14px;
+        padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      }
+      .ws-card h3 {
+        margin: 0; font-size: 13px; letter-spacing: 0.1em; color: #94a8c7;
+        border-bottom: 1px solid #2a3c68; padding-bottom: 7px;
+      }
+      .ws-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .ws-row .ws-btn { flex: 1 1 auto; }
+      .ws-slider { display: flex; flex-direction: column; gap: 3px; }
+      .ws-slider-head {
+        display: flex; justify-content: space-between; gap: 8px;
+        font-size: 13.5px;
+      }
+      .ws-slider-head .val {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: #fcd34d; font-weight: 700; white-space: nowrap;
+      }
+      .ws-slider input[type="range"] { width: 100%; accent-color: #38bdf8; min-height: 30px; }
+      .ws-field { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+      .ws-field input[type="text"], .ws-field input[type="number"], .ws-field select {
+        background: #0b1329; color: #eef3fb; border: 1px solid #33477a;
+        border-radius: 9px; padding: 9px 11px; font-size: 15px; font-family: inherit;
+        width: 100%; min-height: 44px;
+      }
+      .ws-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      @media (max-width: 520px) { .ws-grid2 { grid-template-columns: 1fr; } }
+      .ws-drop {
+        border: 2px dashed #33477a; border-radius: 12px; padding: 16px 12px;
+        text-align: center; color: #a9bde4; font-size: 14px; line-height: 1.7;
+        cursor: pointer; display: block;
+      }
+      .ws-drop.drag { border-color: #f5b942; color: #fff8e6; background: rgba(245, 185, 66, 0.1); }
+      .ws-drop input[type="file"] { display: none; }
+      .ws-note { font-size: 12.5px; color: #94a8c7; line-height: 1.75; margin: 0; }
+      .ws-progress {
+        height: 12px; border-radius: 999px; background: #0b1329;
+        border: 1px solid #2a3c68; overflow: hidden;
+      }
+      .ws-progress > div {
+        height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #f5b942);
+        transition: width 0.15s ease;
+      }
+      .ws-download {
+        display: block; text-align: center; font-weight: 800; font-size: 15px;
+        color: #0b1329; background: #f5b942; border-radius: 10px;
+        padding: 13px; text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <main>
+      <header>
+        <h1>てまごりゲーム集</h1>
+        <div class="sub">TEMAGORI GAMES</div>
+        <p>AIと一緒に作った、小さなブラウザゲーム置き場。<br />インストール不要、そのままブラウザで遊べます。</p>
+      </header>
+
+      <div class="grid">
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/meteor-catch/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="skyM" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#101f52" />
+                  <stop offset="1" stop-color="#33549c" />
+                </linearGradient>
+                <linearGradient id="tailM" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ffe9a8" stop-opacity="0" />
+                  <stop offset="1" stop-color="#ffe9a8" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#skyM)" />
+              <g fill="#ffffff">
+                <circle cx="28" cy="24" r="1.6" opacity="0.9" />
+                <circle cx="70" cy="52" r="1.1" opacity="0.6" />
+                <circle cx="118" cy="18" r="1.3" opacity="0.8" />
+                <circle cx="160" cy="66" r="1" opacity="0.5" />
+                <circle cx="205" cy="26" r="1.5" opacity="0.9" />
+                <circle cx="256" cy="58" r="1.1" opacity="0.6" />
+                <circle cx="296" cy="20" r="1.4" opacity="0.85" />
+                <circle cx="44" cy="96" r="1.2" opacity="0.7" />
+                <circle cx="286" cy="104" r="1.2" opacity="0.7" />
+                <circle cx="140" cy="112" r="1" opacity="0.5" />
+              </g>
+              <!-- Cassiopeia -->
+              <g stroke="#9fc0ff" stroke-width="1.2" opacity="0.9">
+                <polyline points="36,108 62,88 92,100 118,76 148,84" fill="none" />
+              </g>
+              <g fill="#ffe9a8">
+                <circle cx="36" cy="108" r="2.6" />
+                <circle cx="62" cy="88" r="2.6" />
+                <circle cx="92" cy="100" r="2.6" />
+                <circle cx="118" cy="76" r="2.6" />
+                <circle cx="148" cy="84" r="2.6" />
+              </g>
+              <!-- shooting star -->
+              <line x1="176" y1="34" x2="252" y2="58" stroke="url(#tailM)" stroke-width="3.4" stroke-linecap="round" />
+              <circle cx="256" cy="59" r="4.4" fill="#fff3c4" />
+              <circle cx="256" cy="59" r="8.5" fill="#ffe9a8" opacity="0.3" />
+              <!-- gold star -->
+              <path d="M292 84 l3.4 7 7.6 1 -5.5 5.3 1.3 7.5 -6.8 -3.6 -6.8 3.6 1.3 -7.5 -5.5 -5.3 7.6 -1 z" fill="#ffd94d" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>流れ星キャッチャー</h2>
+            <p>
+              流れ星を消える前にクリック／タップでつかまえると、星座の星が1つずつ灯っていく星空ゲーム。カシオペヤ→北斗七星→オリオン→はくちょう→さそりの順に完成させよう。見逃しペナルティなし、眺めるだけでもOK。
+            </p>
+            <div class="chips">
+              <span class="chip">星座完成 +20点</span>
+              <span class="chip">コンボ最大 ×5</span>
+              <span class="chip">金色の流れ星 5点</span>
+              <span class="chip">流星群 12秒</span>
+            </div>
+            <div class="meta">
+              <span class="author tama">作：タマ（Muse）</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/poly-terrain/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="skyT" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#a8d8e8" />
+                  <stop offset="1" stop-color="#e8f4f8" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#skyT)" />
+              <circle cx="272" cy="28" r="13" fill="#fff6cf" />
+              <!-- far ridge -->
+              <polygon points="0,92 52,58 104,84 156,52 214,86 262,60 320,88 320,138 0,138" fill="#5da873" />
+              <!-- near ridge with facets -->
+              <polygon points="0,110 60,74 96,100 96,138 0,138" fill="#2e7d4f" />
+              <polygon points="60,74 96,100 128,82 160,112 160,138 96,138" fill="#35965e" />
+              <polygon points="128,82 186,60 236,96 236,138 160,138 160,112" fill="#27784a" />
+              <polygon points="186,60 236,96 276,80 320,108 320,138 236,138" fill="#3f9e66" />
+              <!-- snow caps -->
+              <polygon points="172,68 186,60 200,69 192,66 186,71 179,66" fill="#ffffff" />
+              <polygon points="50,81 60,74 70,81 64,79 60,83 55,79" fill="#ffffff" opacity="0.9" />
+              <!-- sea -->
+              <polygon points="0,124 320,124 320,138 0,138" fill="#37b6c9" opacity="0.85" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>POLY-TERRAIN 3D</h2>
+            <p>
+              ローポリの山岳地形を自動生成して眺めるシミュレータ。標高で雪が差し、海がシアンに抜ける景色の上をランダムに飛ぶ、眺める系。録画機能つきで、風景動画も作れる。
+            </p>
+            <div class="chips">
+              <span class="chip">シードで景色が変わる</span>
+              <span class="chip">自動飛行</span>
+              <span class="chip">録画できる</span>
+              <span class="chip">ポリゴン 51,200枚</span>
+            </div>
+            <div class="meta">
+              <span class="author gemini">作：Gemini</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/bug-territory/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="fieldB" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#0b2016" />
+                  <stop offset="1" stop-color="#1a3d27" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#fieldB)" />
+              <!-- play field -->
+              <rect x="30" y="16" width="260" height="106" fill="#0e2a1c" stroke="#8fd694" stroke-width="3" />
+              <!-- claimed territory -->
+              <polygon points="30,16 98,16 98,72 152,72 152,122 30,122" fill="#2f9e63" />
+              <polygon points="30,16 98,16 98,72 152,72 152,90 30,90" fill="#3cb371" opacity="0.55" />
+              <g fill="#bff0cd" opacity="0.8">
+                <circle cx="52" cy="38" r="2" />
+                <circle cx="76" cy="58" r="1.6" />
+                <circle cx="52" cy="104" r="1.8" />
+                <circle cx="118" cy="102" r="1.6" />
+                <circle cx="128" cy="34" r="1.5" />
+              </g>
+              <!-- trail being drawn -->
+              <polyline points="198,122 198,84 234,84" fill="none" stroke="#ffe066" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- fuse chasing along the trail -->
+              <circle cx="198" cy="104" r="6.5" fill="#ff9f1c" opacity="0.35" />
+              <circle cx="198" cy="104" r="3.4" fill="#ff6b1a" />
+              <!-- player marker at the head of the trail -->
+              <path d="M234 76 l7 8 -7 8 -7 -8 z" fill="#ffe066" stroke="#b97e10" stroke-width="1.4" />
+              <!-- sparks on the border -->
+              <path d="M120 8 l2 5.4 5.4 2 -5.4 2 -2 5.4 -2 -5.4 -5.4 -2 5.4 -2 z" fill="#ff5a3c" />
+              <path d="M282 62 l1.8 4.8 4.8 1.8 -4.8 1.8 -1.8 4.8 -1.8 -4.8 -4.8 -1.8 4.8 -1.8 z" fill="#ff8c42" />
+              <!-- the bug -->
+              <g stroke="#3a2410" stroke-width="2.4" stroke-linecap="round">
+                <line x1="228" y1="38" x2="218" y2="30" />
+                <line x1="228" y1="48" x2="217" y2="48" />
+                <line x1="228" y1="58" x2="218" y2="66" />
+                <line x1="252" y1="38" x2="262" y2="30" />
+                <line x1="252" y1="48" x2="263" y2="48" />
+                <line x1="252" y1="58" x2="262" y2="66" />
+                <line x1="235" y1="32" x2="230" y2="24" />
+                <line x1="245" y1="32" x2="250" y2="24" />
+              </g>
+              <ellipse cx="240" cy="48" rx="13" ry="15" fill="#7a4a21" />
+              <line x1="240" y1="35" x2="240" y2="61" stroke="#3a2410" stroke-width="1.8" />
+              <circle cx="240" cy="33" r="6.5" fill="#54300f" />
+              <circle cx="237.6" cy="31.6" r="1.5" fill="#ffe9a8" />
+              <circle cx="242.4" cy="31.6" r="1.5" fill="#ffe9a8" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>ムシ・テリトリー</h2>
+            <p>
+              這い回る虫を避けながら線を引いて陣地を切り取っていく、クイックス系の懐かしゲーム。線を引いている最中に虫やフチの火花（スパークス）に触れるとアウト、止まると火の玉（フューズ）が線を伝って追ってくる。スマホはフィールドを指でなぞるスワイプ操作 — なぞった方向に進み続け、指を離してもそのまま進むので、方向を変えたいときだけまたなぞればOK。PCは矢印キー／WASDのほか、マウスドラッグでも同じ操作ができる。
+            </p>
+            <div class="chips">
+              <span class="chip">陣地75%でクリア</span>
+              <span class="chip">ライフ 3つ</span>
+              <span class="chip">スパークス＆フューズ</span>
+              <span class="chip">レベルで虫が加速</span>
+              <span class="chip">スマホはスワイプ操作</span>
+            </div>
+            <div class="meta">
+              <span class="author tama">作：タマ（Muse）</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/hex-sweeper/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="bgH" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#14213d" />
+                  <stop offset="1" stop-color="#243b55" />
+                </linearGradient>
+                <linearGradient id="cellH" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f2b63d" />
+                  <stop offset="1" stop-color="#d18d0e" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#bgH)" />
+              <g stroke="#0d1626" stroke-width="1.6" stroke-linejoin="round">
+                <!-- row 1 -->
+                <polygon points="90,9 109.9,20.5 109.9,43.5 90,55 70.1,43.5 70.1,20.5" fill="url(#cellH)" />
+                <polygon points="130,9 149.9,20.5 149.9,43.5 130,55 110.1,43.5 110.1,20.5" fill="#e8eef7" />
+                <polygon points="170,9 189.9,20.5 189.9,43.5 170,55 150.1,43.5 150.1,20.5" fill="url(#cellH)" />
+                <polygon points="210,9 229.9,20.5 229.9,43.5 210,55 190.1,43.5 190.1,20.5" fill="#e8eef7" />
+                <polygon points="250,9 269.9,20.5 269.9,43.5 250,55 230.1,43.5 230.1,20.5" fill="url(#cellH)" />
+                <!-- row 2 -->
+                <polygon points="70,43.5 89.9,55 89.9,78 70,89.5 50.1,78 50.1,55" fill="#e8eef7" />
+                <polygon points="110,43.5 129.9,55 129.9,78 110,89.5 90.1,78 90.1,55" fill="url(#cellH)" />
+                <polygon points="150,43.5 169.9,55 169.9,78 150,89.5 130.1,78 130.1,55" fill="#e8eef7" />
+                <polygon points="190,43.5 209.9,55 209.9,78 190,89.5 170.1,78 170.1,55" fill="url(#cellH)" />
+                <polygon points="230,43.5 249.9,55 249.9,78 230,89.5 210.1,78 210.1,55" fill="#e8eef7" />
+                <polygon points="270,43.5 289.9,55 289.9,78 270,89.5 250.1,78 250.1,55" fill="url(#cellH)" />
+                <!-- row 3 -->
+                <polygon points="90,78 109.9,89.5 109.9,112.5 90,124 70.1,112.5 70.1,89.5" fill="url(#cellH)" />
+                <polygon points="130,78 149.9,89.5 149.9,112.5 130,124 110.1,112.5 110.1,89.5" fill="#e8eef7" />
+                <polygon points="170,78 189.9,89.5 189.9,112.5 170,124 150.1,112.5 150.1,89.5" fill="url(#cellH)" />
+                <polygon points="210,78 229.9,89.5 229.9,112.5 210,124 190.1,112.5 190.1,89.5" fill="url(#cellH)" />
+                <polygon points="250,78 269.9,89.5 269.9,112.5 250,124 230.1,112.5 230.1,89.5" fill="#e8eef7" />
+              </g>
+              <!-- numbers on revealed cells -->
+              <g font-family="'Noto Sans JP', sans-serif" font-size="16" font-weight="800" text-anchor="middle" dominant-baseline="central">
+                <text x="130" y="33" fill="#1d6fb8">1</text>
+                <text x="210" y="33" fill="#2e7d32">2</text>
+                <text x="70" y="67.5" fill="#2e7d32">2</text>
+                <text x="150" y="67.5" fill="#c62828">3</text>
+                <text x="230" y="67.5" fill="#1d6fb8">1</text>
+                <text x="130" y="102" fill="#1d6fb8">1</text>
+                <text x="250" y="102" fill="#6a3fb5">4</text>
+              </g>
+              <!-- mine on an unrevealed cell -->
+              <g stroke="#20242c" stroke-width="2.2" stroke-linecap="round">
+                <line x1="110" y1="57" x2="110" y2="76" />
+                <line x1="101.8" y1="61.8" x2="118.2" y2="71.3" />
+                <line x1="118.2" y1="61.8" x2="101.8" y2="71.3" />
+              </g>
+              <circle cx="110" cy="66.5" r="6.4" fill="#20242c" />
+              <circle cx="107.8" cy="64.2" r="1.8" fill="#ffffff" opacity="0.85" />
+              <!-- flag on an unrevealed cell -->
+              <line x1="210" y1="90" x2="210" y2="114" stroke="#5b3a12" stroke-width="2.4" stroke-linecap="round" />
+              <polygon points="210,90 224,95 210,101" fill="#e5392c" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>ヘックスイーパー</h2>
+            <p>
+              正六角形タイルでできたマインスイーパ。四角版と違って隣り合うマスは6つだけなので、数字は0〜6、推理のパターンも新鮮。最初のクリックでは絶対に地雷を踏まず、0のマスは周りが連鎖して開く。地雷以外のマスを全部開けたらクリア。旗は右クリック／長押し、スマホでは旗モードに切り替えてタップ。
+            </p>
+            <div class="chips">
+              <span class="chip">隣は最大6つ・数字は0〜6</span>
+              <span class="chip">初手は安全</span>
+              <span class="chip">0は連鎖オープン</span>
+              <span class="chip">旗モードあり</span>
+            </div>
+            <div class="meta">
+              <span class="author tama">作：タマ（Muse）</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/antenna-lab/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#0d2233" />
+                  <stop offset="1" stop-color="#17456b" />
+                </linearGradient>
+                <linearGradient id="patchA" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f2b63d" />
+                  <stop offset="1" stop-color="#d18d0e" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#bgA)" />
+              <!-- workbench grid -->
+              <g stroke="#7fb6d9" stroke-width="0.8" opacity="0.28">
+                <line x1="0" y1="23" x2="320" y2="23" />
+                <line x1="0" y1="46" x2="320" y2="46" />
+                <line x1="0" y1="69" x2="320" y2="69" />
+                <line x1="0" y1="92" x2="320" y2="92" />
+                <line x1="0" y1="115" x2="320" y2="115" />
+                <line x1="46" y1="0" x2="46" y2="138" />
+                <line x1="92" y1="0" x2="92" y2="138" />
+                <line x1="138" y1="0" x2="138" y2="138" />
+                <line x1="184" y1="0" x2="184" y2="138" />
+                <line x1="230" y1="0" x2="230" y2="138" />
+                <line x1="276" y1="0" x2="276" y2="138" />
+              </g>
+              <!-- ground plane -->
+              <rect x="52" y="96" width="150" height="10" rx="2" fill="#3d6a8a" />
+              <rect x="52" y="96" width="150" height="3" fill="#5b8cae" />
+              <!-- patch antenna with inset notch -->
+              <path d="M82 96 L82 44 L114 44 L114 58 L140 58 L140 44 L172 44 L172 96 Z" fill="url(#patchA)" stroke="#7a5200" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- feed line -->
+              <line x1="127" y1="96" x2="127" y2="58" stroke="#7a5200" stroke-width="3" />
+              <circle cx="127" cy="88" r="3" fill="#fff3c4" stroke="#7a5200" stroke-width="1.2" />
+              <!-- radiating waves -->
+              <g fill="none" stroke="#8fd8ff" stroke-linecap="round">
+                <path d="M196 62 a26 26 0 0 1 0 30" stroke-width="3" opacity="0.95" />
+                <path d="M210 50 a44 44 0 0 1 0 54" stroke-width="3" opacity="0.7" />
+                <path d="M224 38 a62 62 0 0 1 0 78" stroke-width="3" opacity="0.45" />
+              </g>
+              <circle cx="188" cy="77" r="4" fill="#8fd8ff" />
+              <!-- result card with S11 curve -->
+              <g>
+                <rect x="238" y="88" width="66" height="42" rx="5" fill="#eaf2ff" stroke="#7fb6d9" stroke-width="1.4" />
+                <line x1="246" y1="120" x2="296" y2="120" stroke="#9db4cc" stroke-width="1.2" />
+                <line x1="246" y1="96" x2="246" y2="120" stroke="#9db4cc" stroke-width="1.2" />
+                <polyline points="246,104 258,105 266,118 274,105 296,103" fill="none" stroke="#c62828" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="266" cy="118" r="2.2" fill="#c62828" />
+              </g>
+              <!-- sparkle -->
+              <path d="M52 22 l1.9 5 5 1.9 -5 1.9 -1.9 5 -1.9 -5 -5 -1.9 5 -1.9 z" fill="#ffe9a8" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>アンテナ実験室</h2>
+            <p>
+              自分で作ったアンテナの形を、AIが本物の電磁界シミュレーション（openEMS／NEC2）で解析して、結果カードを返してくれるAI設計ゲーム。工作室でグリッドに形を描いて解析に出し、返ってきた結果カードを図鑑に集めていこう。
+            </p>
+            <div class="chips">
+              <span class="chip">本物の電磁界シミュレーション</span>
+              <span class="chip">openEMS／NEC2で解析</span>
+              <span class="chip">工作室で形づくり</span>
+              <span class="chip">結果カード図鑑</span>
+            </div>
+            <div class="meta">
+              <span class="author tama">作：タマ（Muse）</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/lunar-random/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="bgL" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#070b26" />
+                  <stop offset="1" stop-color="#1d2a52" />
+                </linearGradient>
+                <linearGradient id="feltL" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4a5570" />
+                  <stop offset="1" stop-color="#2e3752" />
+                </linearGradient>
+                <radialGradient id="holeL" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0.55" stop-color="#000000" />
+                  <stop offset="0.8" stop-color="#141021" />
+                  <stop offset="1" stop-color="#141021" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#bgL)" />
+              <g fill="#ffffff">
+                <circle cx="22" cy="18" r="1.3" opacity="0.85" />
+                <circle cx="86" cy="10" r="1" opacity="0.55" />
+                <circle cx="196" cy="12" r="1.2" opacity="0.7" />
+                <circle cx="302" cy="26" r="1.4" opacity="0.9" />
+                <circle cx="312" cy="96" r="1" opacity="0.5" />
+                <circle cx="12" cy="118" r="1.1" opacity="0.6" />
+                <circle cx="150" cy="130" r="1" opacity="0.5" />
+              </g>
+              <!-- crescent moon -->
+              <path d="M288 8 a15 15 0 1 0 10 26 a11.5 11.5 0 1 1 -10 -26 z" fill="#e8e4d2" opacity="0.9" />
+              <!-- irregular random-shaped table (STAGE 2+) -->
+              <polygon points="96,18 178,10 238,34 282,30 296,78 252,112 236,96 178,122 108,108 62,120 38,74 58,38" fill="#8a6f3c" stroke="#5f4a22" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="100,27 174,19 232,40 274,37 285,75 248,101 232,87 178,111 112,98 70,108 50,73 66,43" fill="url(#feltL)" stroke="#c9d4ea" stroke-width="1.2" stroke-linejoin="round" />
+              <!-- craters on the lunar felt -->
+              <g fill="#232c44" opacity="0.55">
+                <ellipse cx="128" cy="52" rx="9" ry="4.5" />
+                <ellipse cx="216" cy="88" rx="7" ry="3.6" />
+                <ellipse cx="92" cy="86" rx="5.5" ry="3" />
+              </g>
+              <!-- aim guide -->
+              <line x1="104" y1="92" x2="188" y2="56" stroke="#ffe9a8" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.85" />
+              <!-- cue stick -->
+              <line x1="66" y1="112" x2="100" y2="95" stroke="#d9a05a" stroke-width="3.4" stroke-linecap="round" />
+              <!-- balls -->
+              <circle cx="104" cy="92" r="6" fill="#f5f2e8" stroke="#9a958a" stroke-width="0.8" />
+              <circle cx="102.2" cy="90.2" r="1.7" fill="#ffffff" />
+              <circle cx="196" cy="52" r="6" fill="#e5392c" stroke="#8f1d14" stroke-width="0.8" />
+              <circle cx="194.2" cy="50.2" r="1.7" fill="#ffb3ab" />
+              <circle cx="238" cy="70" r="6" fill="#f2b63d" stroke="#9a6d0c" stroke-width="0.8" />
+              <circle cx="236.2" cy="68.2" r="1.7" fill="#ffe9a8" />
+              <circle cx="152" cy="76" r="6" fill="#3f7fd1" stroke="#1d4e89" stroke-width="0.8" />
+              <circle cx="150.2" cy="74.2" r="1.7" fill="#bcd9ff" />
+              <!-- black hole pockets -->
+              <g>
+                <ellipse cx="96" cy="18" rx="13" ry="6" fill="none" stroke="#b388ff" stroke-width="2" opacity="0.85" transform="rotate(-8 96 18)" />
+                <circle cx="96" cy="18" r="8" fill="url(#holeL)" />
+                <ellipse cx="282" cy="30" rx="12" ry="5.5" fill="none" stroke="#ffb35c" stroke-width="2" opacity="0.85" transform="rotate(14 282 30)" />
+                <circle cx="282" cy="30" r="7.5" fill="url(#holeL)" />
+                <ellipse cx="62" cy="120" rx="12" ry="5.5" fill="none" stroke="#8fd8ff" stroke-width="2" opacity="0.85" transform="rotate(-12 62 120)" />
+                <circle cx="62" cy="120" r="7.5" fill="url(#holeL)" />
+                <ellipse cx="178" cy="122" rx="12" ry="5.5" fill="none" stroke="#ff8fb3" stroke-width="2" opacity="0.8" transform="rotate(6 178 122)" />
+                <circle cx="178" cy="122" r="7.5" fill="url(#holeL)" />
+              </g>
+              <!-- sparkle -->
+              <path d="M28 44 l1.7 4.5 4.5 1.7 -4.5 1.7 -1.7 4.5 -1.7 -4.5 -4.5 -1.7 4.5 -1.7 z" fill="#ffe9a8" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>ルナーランダム</h2>
+            <p>
+              月面で遊ぶビリヤード。STAGE 1だけは長方形の台で、STAGE 2からは台の外形が完全ランダム生成 — 直線だけでなく曲線の壁も混ざり、二度と同じ形は出てこない。ポケットはブラックホールで、近づく球は吸い寄せられる。モードは2つ：フリーは順番なしで、玉は全部おなじ色・番号なし。ナインボールは番号順に当てる順番モード。本家ゆずりのフリクション（摩擦）調整つきで、転がり具合を0〜255で変えられる。
+            </p>
+            <div class="chips">
+              <span class="chip">STAGE 1だけ長方形</span>
+              <span class="chip">STAGE 2から完全ランダム外形</span>
+              <span class="chip">曲線の壁も混ざる</span>
+              <span class="chip">ポケットはブラックホール</span>
+              <span class="chip">フリー：順番なし・同色番号なし</span>
+              <span class="chip">ナインボール：番号順モード</span>
+              <span class="chip">フリクション調整 0〜255</span>
+            </div>
+            <div class="meta">
+              <span class="author tama">作：タマ（Muse）</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/kassen-kansen/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="fieldK" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7d9a52" />
+                  <stop offset="1" stop-color="#5d7c3c" />
+                </linearGradient>
+                <linearGradient id="riverK" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#6fb3d9" />
+                  <stop offset="1" stop-color="#3f83b5" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#fieldK)" />
+              <!-- hill -->
+              <ellipse cx="52" cy="118" rx="52" ry="20" fill="#8fae63" />
+              <ellipse cx="52" cy="112" rx="34" ry="12" fill="#a3bd77" />
+              <!-- river running down the middle -->
+              <path d="M138 0 C 152 30, 128 55, 142 82 C 154 105, 146 122, 150 138 L 178 138 C 172 118, 182 102, 168 78 C 156 56, 180 30, 166 0 Z" fill="url(#riverK)" />
+              <!-- bridge -->
+              <g>
+                <rect x="128" y="62" width="62" height="13" rx="2" fill="#a97c46" stroke="#7a5527" stroke-width="1.4" />
+                <line x1="136" y1="62" x2="136" y2="75" stroke="#7a5527" stroke-width="1.2" />
+                <line x1="150" y1="62" x2="150" y2="75" stroke="#7a5527" stroke-width="1.2" />
+                <line x1="164" y1="62" x2="164" y2="75" stroke="#7a5527" stroke-width="1.2" />
+                <line x1="178" y1="62" x2="178" y2="75" stroke="#7a5527" stroke-width="1.2" />
+              </g>
+              <!-- forests -->
+              <g fill="#2e5d33">
+                <circle cx="34" cy="30" r="11" />
+                <circle cx="56" cy="22" r="9" />
+                <circle cx="52" cy="42" r="10" />
+                <circle cx="238" cy="112" r="11" />
+                <circle cx="260" cy="104" r="9" />
+                <circle cx="256" cy="124" r="10" />
+              </g>
+              <g fill="#3a7040">
+                <circle cx="38" cy="27" r="6" />
+                <circle cx="55" cy="38" r="5.5" />
+                <circle cx="242" cy="109" r="6" />
+                <circle cx="254" cy="120" r="5.5" />
+              </g>
+              <!-- castle (siege) top right -->
+              <g>
+                <rect x="252" y="34" width="52" height="26" fill="#d8d3c4" stroke="#8a8578" stroke-width="1.4" />
+                <rect x="262" y="16" width="32" height="20" fill="#e6e1d2" stroke="#8a8578" stroke-width="1.4" />
+                <polygon points="258,16 298,16 290,4 266,4" fill="#3c4a5c" />
+                <polygon points="248,34 308,34 300,24 256,24" fill="#46566c" />
+                <rect x="274" y="46" width="8" height="14" fill="#5b4632" />
+              </g>
+              <!-- west army (blue) -->
+              <g>
+                <line x1="52" y1="86" x2="52" y2="64" stroke="#4a3421" stroke-width="2" />
+                <polygon points="52,64 68,68 52,73" fill="#2b5ea7" />
+                <line x1="84" y1="96" x2="84" y2="74" stroke="#4a3421" stroke-width="2" />
+                <polygon points="84,74 100,78 84,83" fill="#2b5ea7" />
+                <circle cx="52" cy="90" r="4.6" fill="#2b5ea7" stroke="#173c6b" stroke-width="1.2" />
+                <circle cx="68" cy="98" r="4.6" fill="#2b5ea7" stroke="#173c6b" stroke-width="1.2" />
+                <circle cx="84" cy="100" r="4.6" fill="#2b5ea7" stroke="#173c6b" stroke-width="1.2" />
+                <circle cx="70" cy="84" r="4.6" fill="#2b5ea7" stroke="#173c6b" stroke-width="1.2" />
+              </g>
+              <!-- east army (red) -->
+              <g>
+                <line x1="238" y1="66" x2="238" y2="44" stroke="#4a3421" stroke-width="2" />
+                <polygon points="238,44 222,48 238,53" fill="#b03a2e" />
+                <line x1="212" y1="52" x2="212" y2="30" stroke="#4a3421" stroke-width="2" />
+                <polygon points="212,30 196,34 212,39" fill="#b03a2e" />
+                <circle cx="238" cy="70" r="4.6" fill="#b03a2e" stroke="#6e2019" stroke-width="1.2" />
+                <circle cx="222" cy="60" r="4.6" fill="#b03a2e" stroke="#6e2019" stroke-width="1.2" />
+                <circle cx="226" cy="78" r="4.6" fill="#b03a2e" stroke="#6e2019" stroke-width="1.2" />
+                <circle cx="206" cy="70" r="4.6" fill="#b03a2e" stroke="#6e2019" stroke-width="1.2" />
+              </g>
+              <!-- clash at the bridge -->
+              <g stroke="#f4f1e6" stroke-width="2.6" stroke-linecap="round">
+                <line x1="150" y1="52" x2="166" y2="66" />
+                <line x1="166" y1="52" x2="150" y2="66" />
+              </g>
+              <path d="M196 18 l1.9 5 5 1.9 -5 1.9 -1.9 5 -1.9 -5 -5 -1.9 5 -1.9 z" fill="#ffe9a8" />
+              <path d="M108 20 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 z" fill="#ffe9a8" opacity="0.85" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>合戦観戦</h2>
+            <p>
+              ランダム生成の戦場で将たちが勝手に戦う観戦ゲーム。主人公の名前・統率・武勇・知略・兵数を決めたら、あとは眺めるだけ。将には名将・策士・脳筋・猛将・臆病・無能・凡将の個性があり、戦い方の癖もバラバラ。野戦と攻城戦があり、伏兵や援軍が途中から戦局をひっくり返す。
+            </p>
+            <div class="chips">
+              <span class="chip">野戦＆攻城戦</span>
+              <span class="chip">伏兵・援軍あり</span>
+              <span class="chip">将の個性7タイプ</span>
+              <span class="chip">主人公は能力＆兵数を自由設定</span>
+              <span class="chip">眺めるだけの観戦</span>
+            </div>
+            <div class="meta">
+              <span class="author tama">作：タマ（Muse）</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/turbo-freeway/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="skyF" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2a4a8f" />
+                  <stop offset="1" stop-color="#7fb0e0" />
+                </linearGradient>
+                <linearGradient id="roadF" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5a6472" />
+                  <stop offset="1" stop-color="#2e3440" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#skyF)" />
+              <!-- distant low-poly mountains -->
+              <polygon points="0,62 48,34 92,56 138,30 186,54 232,36 278,58 320,40 320,72 0,72" fill="#3f6d4e" opacity="0.85" />
+              <polygon points="0,70 60,48 120,66 190,46 250,64 320,50 320,78 0,78" fill="#2e5d3a" />
+              <!-- highway in perspective -->
+              <polygon points="118,72 202,72 268,138 52,138" fill="url(#roadF)" />
+              <!-- lane markings converging to vanishing point -->
+              <g stroke="#f5f2e8" stroke-width="2.4" stroke-linecap="round">
+                <line x1="146" y1="76" x2="128" y2="96" />
+                <line x1="122" y1="104" x2="106" y2="126" />
+                <line x1="174" y1="76" x2="192" y2="96" />
+                <line x1="198" y1="104" x2="214" y2="126" />
+              </g>
+              <line x1="160" y1="74" x2="160" y2="84" stroke="#ffe066" stroke-width="2" stroke-linecap="round" />
+              <line x1="160" y1="92" x2="160" y2="108" stroke="#ffe066" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="160" y1="118" x2="160" y2="136" stroke="#ffe066" stroke-width="3.2" stroke-linecap="round" />
+              <!-- guardrails -->
+              <polygon points="118,72 126,72 84,138 52,138" fill="#c8ccd4" opacity="0.9" />
+              <polygon points="194,72 202,72 268,138 236,138" fill="#c8ccd4" opacity="0.9" />
+              <!-- overhead sign -->
+              <rect x="138" y="38" width="44" height="16" rx="2" fill="#1d6f42" stroke="#eaf2ff" stroke-width="1.2" />
+              <text x="160" y="49.5" font-family="'Noto Sans JP', sans-serif" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">GOAL 5km</text>
+              <line x1="146" y1="54" x2="146" y2="72" stroke="#8a919c" stroke-width="2" />
+              <line x1="174" y1="54" x2="174" y2="72" stroke="#8a919c" stroke-width="2" />
+              <!-- a car ahead -->
+              <g>
+                <polygon points="150,86 170,86 174,96 146,96" fill="#c62828" />
+                <rect x="152" y="80" width="16" height="7" rx="1.5" fill="#8f1d14" />
+                <circle cx="151" cy="96" r="2.6" fill="#20242c" />
+                <circle cx="169" cy="96" r="2.6" fill="#20242c" />
+              </g>
+              <!-- cockpit / dashboard -->
+              <path d="M0 138 L0 116 Q80 100 160 104 Q240 100 320 116 L320 138 Z" fill="#1c212b" />
+              <path d="M0 116 Q80 100 160 104 Q240 100 320 116" fill="none" stroke="#3a4356" stroke-width="2" />
+              <!-- steering wheel -->
+              <circle cx="104" cy="130" r="17" fill="none" stroke="#0d1017" stroke-width="5" />
+              <circle cx="104" cy="130" r="17" fill="none" stroke="#4a5468" stroke-width="1.6" />
+              <line x1="104" y1="130" x2="89" y2="122" stroke="#4a5468" stroke-width="3" stroke-linecap="round" />
+              <line x1="104" y1="130" x2="119" y2="122" stroke="#4a5468" stroke-width="3" stroke-linecap="round" />
+              <line x1="104" y1="130" x2="104" y2="144" stroke="#4a5468" stroke-width="3" stroke-linecap="round" />
+              <!-- speedometer -->
+              <circle cx="216" cy="126" r="13" fill="#0d1017" stroke="#4a5468" stroke-width="1.6" />
+              <path d="M208 132 A10 10 0 0 1 226 120" fill="none" stroke="#8fd8ff" stroke-width="2" stroke-linecap="round" />
+              <line x1="216" y1="126" x2="224" y2="119" stroke="#ff5a3c" stroke-width="2" stroke-linecap="round" />
+              <!-- turbo gauge -->
+              <circle cx="248" cy="128" r="9" fill="#0d1017" stroke="#4a5468" stroke-width="1.4" />
+              <line x1="248" y1="128" x2="253" y2="122" stroke="#ffe066" stroke-width="1.8" stroke-linecap="round" />
+              <!-- speed lines -->
+              <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.65">
+                <line x1="14" y1="86" x2="44" y2="90" />
+                <line x1="8" y1="102" x2="36" y2="104" />
+                <line x1="276" y1="90" x2="306" y2="86" />
+                <line x1="284" y1="104" x2="312" y2="102" />
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <h2>TURBO FREEWAY 3D</h2>
+            <p>
+              ポリゴンのコクピット視点で高速道路を駆け抜ける3Dドライビング。5km先のゴールを目指すGOAL RUSHと貸切クルーズの2モード、ターボと自動運転つき。スマホはタッチ＆スワイプ操作。
+            </p>
+            <div class="chips">
+              <span class="chip">GOAL RUSH：5km先のゴールへ</span>
+              <span class="chip">貸切クルーズ</span>
+              <span class="chip">ターボ＆自動運転</span>
+              <span class="chip">スマホはタッチ＆スワイプ</span>
+            </div>
+            <div class="meta">
+              <span class="author gemini">作：Gemini</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/nebula-striker-3d-spectator/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="groundX" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2e5d33" />
+                  <stop offset="1" stop-color="#4a7c43" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#groundX)" />
+              <!-- terrain patches -->
+              <polygon points="0,0 92,0 72,52 0,66" fill="#6b8f3e" opacity="0.8" />
+              <polygon points="228,0 320,0 320,58 252,44" fill="#8a7a3a" opacity="0.75" />
+              <polygon points="0,96 84,84 104,138 0,138" fill="#3f7046" opacity="0.9" />
+              <polygon points="236,92 320,78 320,138 214,138" fill="#5d8a48" opacity="0.8" />
+              <!-- road running vertically -->
+              <polygon points="148,0 172,0 166,138 140,138" fill="#9a958a" />
+              <line x1="159" y1="4" x2="154" y2="134" stroke="#e8e4d2" stroke-width="1.6" stroke-dasharray="8 7" opacity="0.8" />
+              <!-- ground targets / domes -->
+              <g>
+                <ellipse cx="58" cy="34" rx="16" ry="7" fill="#c8ccd4" stroke="#6a7288" stroke-width="1.4" />
+                <ellipse cx="58" cy="30" rx="9" ry="5" fill="#e8eef7" stroke="#6a7288" stroke-width="1.2" />
+                <ellipse cx="262" cy="108" rx="16" ry="7" fill="#c8ccd4" stroke="#6a7288" stroke-width="1.4" />
+                <ellipse cx="262" cy="104" rx="9" ry="5" fill="#e8eef7" stroke="#6a7288" stroke-width="1.2" />
+                <rect x="238" y="22" width="20" height="14" rx="2" fill="#7a8296" stroke="#454c61" stroke-width="1.2" />
+              </g>
+              <!-- enemy fighters -->
+              <g fill="#c62828" stroke="#6e2019" stroke-width="1">
+                <path d="M84 66 l7 12 -7 -3 -7 3 z" />
+                <path d="M226 58 l6 10 -6 -2.5 -6 2.5 z" />
+              </g>
+              <!-- air shots -->
+              <g stroke="#ffe066" stroke-width="2.2" stroke-linecap="round">
+                <line x1="152" y1="78" x2="148" y2="62" />
+                <line x1="168" y1="78" x2="172" y2="62" />
+              </g>
+              <!-- pinpoint bombing crosshair -->
+              <g stroke="#ff5a3c" fill="none" stroke-width="2">
+                <circle cx="262" cy="106" r="17" />
+                <line x1="262" y1="82" x2="262" y2="94" />
+                <line x1="262" y1="118" x2="262" y2="130" />
+                <line x1="238" y1="106" x2="250" y2="106" />
+                <line x1="274" y1="106" x2="286" y2="106" />
+              </g>
+              <circle cx="262" cy="106" r="2.6" fill="#ff5a3c" />
+              <!-- player ship (Solvalou-like) viewed from above -->
+              <g>
+                <polygon points="160,84 170,108 160,102 150,108" fill="#e8eef7" stroke="#5b6b8c" stroke-width="1.4" stroke-linejoin="round" />
+                <polygon points="150,100 132,114 150,112" fill="#b9c6de" stroke="#5b6b8c" stroke-width="1.2" stroke-linejoin="round" />
+                <polygon points="170,100 188,114 170,112" fill="#b9c6de" stroke="#5b6b8c" stroke-width="1.2" stroke-linejoin="round" />
+                <circle cx="160" cy="94" r="3.4" fill="#1d6fb8" stroke="#0d3558" stroke-width="1" />
+                <circle cx="160" cy="118" r="5" fill="#8fd8ff" opacity="0.45" />
+                <circle cx="160" cy="118" r="2.4" fill="#dff4ff" />
+              </g>
+              <!-- sparkles -->
+              <path d="M28 118 l1.7 4.5 4.5 1.7 -4.5 1.7 -1.7 4.5 -1.7 -4.5 -4.5 -1.7 4.5 -1.7 z" fill="#ffe9a8" />
+              <path d="M296 36 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 z" fill="#ffe9a8" opacity="0.85" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>NEBULA STRIKER 3D SPECTATOR</h2>
+            <p>
+              往年の縦スクロールシューティングを3D化した観戦型シューティング。自機は自動で戦うので観戦に専念でき、指定座標へのピンポイント爆撃要請など観戦者ならではのサポート要素もあります。
+            </p>
+            <div class="chips">
+              <span class="chip">観戦型シューティング</span>
+              <span class="chip">自機は自動で戦う</span>
+              <span class="chip">ピンポイント爆撃要請</span>
+            </div>
+            <div class="meta">
+              <span class="author gemini">作：Gemini</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/3d-life-game/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="bgLife" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#070b18" />
+                  <stop offset="1" stop-color="#132240" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#bgLife)" />
+              <g fill="#ffffff">
+                <circle cx="26" cy="22" r="1.2" opacity="0.7" />
+                <circle cx="66" cy="58" r="1" opacity="0.45" />
+                <circle cx="292" cy="18" r="1.3" opacity="0.8" />
+                <circle cx="262" cy="66" r="1" opacity="0.5" />
+                <circle cx="44" cy="112" r="1.1" opacity="0.55" />
+                <circle cx="282" cy="116" r="1" opacity="0.5" />
+              </g>
+              <!-- bounding wireframe cube -->
+              <g fill="none" stroke="#38bdf8" stroke-width="1.3" opacity="0.4">
+                <polygon points="160,10 232,36 232,102 160,128 88,102 88,36" />
+                <line x1="88" y1="36" x2="160" y2="69" />
+                <line x1="232" y1="36" x2="160" y2="69" />
+                <line x1="160" y1="128" x2="160" y2="69" />
+              </g>
+              <!-- voxel cluster: centre cyan, outer magenta / gold (depth theme) -->
+              <g stroke="#070b18" stroke-width="1" stroke-linejoin="round">
+                <!-- back cube -->
+                <polygon points="160,26 174,33 160,40 146,33" fill="#7dd3fc" />
+                <polygon points="146,33 160,40 160,54 146,47" fill="#0284c7" />
+                <polygon points="160,40 174,33 174,47 160,54" fill="#38bdf8" />
+                <!-- left cube -->
+                <polygon points="118,62 132,69 118,76 104,69" fill="#f0abfc" />
+                <polygon points="104,69 118,76 118,90 104,83" fill="#a21caf" />
+                <polygon points="118,76 132,69 132,83 118,90" fill="#d946ef" />
+                <!-- right cube -->
+                <polygon points="202,62 216,69 202,76 188,69" fill="#fde68a" />
+                <polygon points="188,69 202,76 202,90 188,83" fill="#b45309" />
+                <polygon points="202,76 216,69 216,83 202,90" fill="#f59e0b" />
+                <!-- upper-left cube -->
+                <polygon points="139,44 153,51 139,58 125,51" fill="#a5f3fc" />
+                <polygon points="125,51 139,58 139,72 125,65" fill="#0e7490" />
+                <polygon points="139,58 153,51 153,65 139,72" fill="#22d3ee" />
+                <!-- upper-right cube -->
+                <polygon points="181,44 195,51 181,58 167,51" fill="#fbcfe8" />
+                <polygon points="167,51 181,58 181,72 167,65" fill="#9d174d" />
+                <polygon points="181,58 195,51 195,65 181,72" fill="#ec4899" />
+                <!-- centre cube -->
+                <polygon points="160,56 176,64 160,72 144,64" fill="#e0f2fe" />
+                <polygon points="144,64 160,72 160,88 144,80" fill="#0369a1" />
+                <polygon points="160,72 176,64 176,80 160,88" fill="#0ea5e9" />
+                <!-- lower cube -->
+                <polygon points="160,86 174,93 160,100 146,93" fill="#6ee7b7" />
+                <polygon points="146,93 160,100 160,114 146,107" fill="#047857" />
+                <polygon points="160,100 174,93 174,107 160,114" fill="#10b981" />
+              </g>
+              <circle cx="160" cy="64" r="10" fill="#38bdf8" opacity="0.25" />
+              <!-- sparkles -->
+              <path d="M52 30 l1.7 4.5 4.5 1.7 -4.5 1.7 -1.7 4.5 -1.7 -4.5 -4.5 -1.7 4.5 -1.7 z" fill="#ffe9a8" />
+              <path d="M272 92 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 z" fill="#ffe9a8" opacity="0.85" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>3Dライフゲーム</h2>
+            <p>
+              ライフゲームを3次元に拡張したセル・オートマトン。26近傍ルールでセルが誕生・生存・消滅し、3Dグライダーが空間を飛び、結晶やアメーバのような構造が育っていく。ルールはプリセット5種から選べるほか誕生・生存条件をカスタム編集でき、初期パターン配置やグリッドサイズ（最大36³）、カラーテーマも変更可能。ドラッグで360°回転しながら眺められる。
+            </p>
+            <div class="chips">
+              <span class="chip">26近傍ルール</span>
+              <span class="chip">プリセット5種＋カスタム編集</span>
+              <span class="chip">3Dグライダー＆結晶成長</span>
+              <span class="chip">グリッド最大36³</span>
+              <span class="chip">ドラッグで360°回転</span>
+            </div>
+            <div class="meta">
+              <span class="author gemini">作：Gemini</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/vr-celestial-sphere/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="bgV" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#050a24" />
+                  <stop offset="1" stop-color="#16295e" />
+                </linearGradient>
+                <radialGradient id="glowV" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="#8fd8ff" stop-opacity="0.28" />
+                  <stop offset="1" stop-color="#8fd8ff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#bgV)" />
+              <g fill="#ffffff">
+                <circle cx="22" cy="20" r="1.3" opacity="0.85" />
+                <circle cx="58" cy="64" r="1" opacity="0.5" />
+                <circle cx="96" cy="12" r="1.1" opacity="0.65" />
+                <circle cx="238" cy="16" r="1.2" opacity="0.75" />
+                <circle cx="292" cy="44" r="1.4" opacity="0.9" />
+                <circle cx="306" cy="104" r="1.1" opacity="0.6" />
+                <circle cx="34" cy="116" r="1.2" opacity="0.7" />
+                <circle cx="120" cy="126" r="1" opacity="0.5" />
+                <circle cx="262" cy="122" r="1" opacity="0.55" />
+              </g>
+              <!-- celestial sphere wireframe -->
+              <circle cx="160" cy="69" r="62" fill="url(#glowV)" />
+              <g fill="none" stroke="#7fb6d9" stroke-width="1.3" opacity="0.75">
+                <circle cx="160" cy="69" r="58" />
+                <ellipse cx="160" cy="69" rx="58" ry="20" />
+                <ellipse cx="160" cy="69" rx="58" ry="40" />
+                <ellipse cx="160" cy="69" rx="20" ry="58" />
+                <ellipse cx="160" cy="69" rx="40" ry="58" />
+                <line x1="102" y1="69" x2="218" y2="69" />
+                <line x1="160" y1="11" x2="160" y2="127" />
+              </g>
+              <!-- stars on the sphere -->
+              <g fill="#ffffff">
+                <circle cx="128" cy="40" r="2" />
+                <circle cx="176" cy="30" r="1.6" />
+                <circle cx="196" cy="58" r="2.2" />
+                <circle cx="142" cy="84" r="1.7" />
+                <circle cx="182" cy="102" r="1.9" />
+                <circle cx="118" cy="66" r="1.4" />
+              </g>
+              <!-- constellation line -->
+              <polyline points="128,40 176,30 196,58 182,102 142,84" fill="none" stroke="#ffe9a8" stroke-width="1.4" opacity="0.9" />
+              <!-- bright star with glow -->
+              <circle cx="196" cy="58" r="7" fill="#ffe9a8" opacity="0.3" />
+              <!-- precession arrow around the pole -->
+              <path d="M160 4 a8 8 0 1 1 -7.6 -2.4" fill="none" stroke="#ffe066" stroke-width="1.8" stroke-linecap="round" />
+              <polygon points="152,0 158,5 150,7" fill="#ffe066" />
+              <!-- sparkles -->
+              <path d="M52 26 l1.7 4.5 4.5 1.7 -4.5 1.7 -1.7 4.5 -1.7 -4.5 -4.5 -1.7 4.5 -1.7 z" fill="#ffe9a8" />
+              <path d="M272 84 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 z" fill="#ffe9a8" opacity="0.85" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>宇宙VR・360°全球星空シミュレータ</h2>
+            <p>
+              ヒッパルコス星表の実データで描く360°全球星空。歳差運動×固有運動で±50万年を旅するシミュレータ
+            </p>
+            <div class="chips">
+              <span class="chip">ヒッパルコス星表の実データ</span>
+              <span class="chip">360°全球星空</span>
+              <span class="chip">歳差運動×固有運動</span>
+              <span class="chip">±50万年を旅する</span>
+            </div>
+            <div class="meta">
+              <span class="author gemini">作：Gemini</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/seifuku-oh/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="bgS" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1c2a1e" />
+                  <stop offset="1" stop-color="#2e4632" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#bgS)" />
+              <!-- 8x8 board -->
+              <g stroke="#0f1a10" stroke-width="1.2">
+                <rect x="96" y="7" width="128" height="128" fill="#4a7c43" />
+                <!-- terrain: forest -->
+                <rect x="128" y="39" width="16" height="16" fill="#2e5d33" />
+                <rect x="144" y="39" width="16" height="16" fill="#2e5d33" />
+                <rect x="128" y="55" width="16" height="16" fill="#2e5d33" />
+                <!-- terrain: water -->
+                <rect x="176" y="71" width="16" height="16" fill="#3f83b5" />
+                <rect x="176" y="87" width="16" height="16" fill="#3f83b5" />
+                <rect x="192" y="87" width="16" height="16" fill="#3f83b5" />
+                <!-- terrain: mountain -->
+                <rect x="160" y="23" width="16" height="16" fill="#8a8578" />
+                <rect x="112" y="103" width="16" height="16" fill="#8a8578" />
+                <!-- grid lines -->
+                <g stroke="#0f1a10" stroke-width="0.8" opacity="0.55">
+                  <line x1="112" y1="7" x2="112" y2="135" />
+                  <line x1="128" y1="7" x2="128" y2="135" />
+                  <line x1="144" y1="7" x2="144" y2="135" />
+                  <line x1="160" y1="7" x2="160" y2="135" />
+                  <line x1="176" y1="7" x2="176" y2="135" />
+                  <line x1="192" y1="7" x2="192" y2="135" />
+                  <line x1="208" y1="7" x2="208" y2="135" />
+                  <line x1="96" y1="23" x2="224" y2="23" />
+                  <line x1="96" y1="39" x2="224" y2="39" />
+                  <line x1="96" y1="55" x2="224" y2="55" />
+                  <line x1="96" y1="71" x2="224" y2="71" />
+                  <line x1="96" y1="87" x2="224" y2="87" />
+                  <line x1="96" y1="103" x2="224" y2="103" />
+                  <line x1="96" y1="119" x2="224" y2="119" />
+                </g>
+              </g>
+              <!-- units: blue army -->
+              <g fill="#2b5ea7" stroke="#173c6b" stroke-width="1.2">
+                <circle cx="120" cy="79" r="5.4" />
+                <circle cx="136" cy="95" r="5.4" />
+                <circle cx="104" cy="95" r="5.4" />
+              </g>
+              <!-- units: red army -->
+              <g fill="#b03a2e" stroke="#6e2019" stroke-width="1.2">
+                <circle cx="200" cy="47" r="5.4" />
+                <circle cx="184" cy="31" r="5.4" />
+                <circle cx="216" cy="63" r="5.4" />
+              </g>
+              <!-- crowns -->
+              <path d="M44 34 l5 8 7 -10 7 10 5 -8 -2 16 -20 0 z" fill="#ffd94d" stroke="#b97e10" stroke-width="1.4" stroke-linejoin="round" />
+              <circle cx="56" cy="56" r="2.4" fill="#b03a2e" />
+              <path d="M248 96 l4 6.4 5.6 -8 5.6 8 4 -6.4 -1.6 12.8 -16 0 z" fill="#ffd94d" stroke="#b97e10" stroke-width="1.2" stroke-linejoin="round" opacity="0.9" />
+              <!-- dice (2d6) -->
+              <g>
+                <rect x="38" y="76" width="30" height="30" rx="6" fill="#f5f2e8" stroke="#9a958a" stroke-width="1.4" transform="rotate(-10 53 91)" />
+                <g fill="#20242c">
+                  <circle cx="46" cy="84" r="3" transform="rotate(-10 53 91)" />
+                  <circle cx="60" cy="98" r="3" transform="rotate(-10 53 91)" />
+                  <circle cx="60" cy="84" r="3" transform="rotate(-10 53 91)" />
+                  <circle cx="46" cy="98" r="3" transform="rotate(-10 53 91)" />
+                </g>
+                <rect x="252" y="30" width="30" height="30" rx="6" fill="#f5f2e8" stroke="#9a958a" stroke-width="1.4" transform="rotate(12 267 45)" />
+                <g fill="#c62828">
+                  <circle cx="260" cy="38" r="3" transform="rotate(12 267 45)" />
+                  <circle cx="274" cy="52" r="3" transform="rotate(12 267 45)" />
+                  <circle cx="267" cy="45" r="3" transform="rotate(12 267 45)" />
+                </g>
+              </g>
+              <!-- sparkle -->
+              <path d="M288 108 l1.7 4.5 4.5 1.7 -4.5 1.7 -1.7 4.5 -1.7 -4.5 -4.5 -1.7 4.5 -1.7 z" fill="#ffe9a8" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>征服王 - SEIFUKU-OH Ver.3</h2>
+            <p>
+              8×8マスのターン制戦略ボードゲーム。ランダム地形と2d6ダイス戦闘でAIと対戦
+            </p>
+            <div class="chips">
+              <span class="chip">8×8マス</span>
+              <span class="chip">ターン制戦略</span>
+              <span class="chip">ランダム地形</span>
+              <span class="chip">2d6ダイス戦闘</span>
+              <span class="chip">AI対戦</span>
+            </div>
+            <div class="meta">
+              <span class="author gemini">作：Gemini</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/earth-biomass-4billion-years/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="bgBio" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#0e2a3a" />
+                  <stop offset="0.55" stop-color="#14503c" />
+                  <stop offset="1" stop-color="#7a4a12" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#bgBio)" />
+              <g fill="#ffffff">
+                <circle cx="30" cy="16" r="1.2" opacity="0.7" />
+                <circle cx="120" cy="10" r="1" opacity="0.5" />
+                <circle cx="238" cy="14" r="1.1" opacity="0.6" />
+                <circle cx="300" cy="34" r="1.2" opacity="0.7" />
+              </g>
+              <!-- legend -->
+              <g font-family="'Noto Sans JP', sans-serif" font-size="8.5" font-weight="700" fill="#eaf2ff">
+                <rect x="20" y="12" width="8" height="8" fill="#3f9e66" />
+                <text x="32" y="19.5">植物</text>
+                <rect x="66" y="12" width="8" height="8" fill="#8a7a3a" />
+                <text x="78" y="19.5">細菌</text>
+                <rect x="112" y="12" width="8" height="8" fill="#e08a3c" />
+                <text x="124" y="19.5">動物</text>
+              </g>
+              <!-- stacked biomass bars across deep time -->
+              <g stroke="#0a1a12" stroke-width="1" stroke-linejoin="round">
+                <!-- early earth: bacteria only -->
+                <rect x="34" y="86" width="22" height="26" fill="#8a7a3a" />
+                <!-- plants appear -->
+                <rect x="72" y="74" width="22" height="38" fill="#8a7a3a" />
+                <rect x="72" y="66" width="22" height="8" fill="#3f9e66" />
+                <!-- forests spread -->
+                <rect x="110" y="70" width="22" height="42" fill="#8a7a3a" />
+                <rect x="110" y="44" width="22" height="26" fill="#3f9e66" />
+                <!-- peak, animals on top -->
+                <rect x="148" y="66" width="22" height="46" fill="#8a7a3a" />
+                <rect x="148" y="32" width="22" height="34" fill="#3f9e66" />
+                <rect x="148" y="26" width="22" height="6" fill="#e08a3c" />
+                <!-- present day -->
+                <rect x="186" y="68" width="22" height="44" fill="#8a7a3a" />
+                <rect x="186" y="38" width="22" height="30" fill="#3f9e66" />
+                <rect x="186" y="31" width="22" height="7" fill="#e08a3c" />
+                <!-- future decline -->
+                <rect x="224" y="76" width="22" height="36" fill="#8a7a3a" />
+                <rect x="224" y="58" width="22" height="18" fill="#3f9e66" />
+                <!-- far future -->
+                <rect x="262" y="88" width="22" height="24" fill="#8a7a3a" />
+                <rect x="262" y="80" width="22" height="8" fill="#3f9e66" />
+              </g>
+              <!-- timeline axis -->
+              <line x1="18" y1="112" x2="302" y2="112" stroke="#e8e4d2" stroke-width="2" stroke-linecap="round" />
+              <polygon points="302,112 292,107 292,117" fill="#e8e4d2" />
+              <g fill="#e8e4d2" opacity="0.85">
+                <circle cx="45" cy="112" r="2.4" />
+                <circle cx="121" cy="112" r="2.4" />
+                <circle cx="197" cy="112" r="2.4" />
+                <circle cx="273" cy="112" r="2.4" />
+              </g>
+              <g font-family="'Noto Sans JP', sans-serif" font-size="9" font-weight="700">
+                <text x="45" y="128" fill="#e8e4d2" text-anchor="middle">40億年前</text>
+                <text x="197" y="128" fill="#ffe9a8" text-anchor="middle">現在</text>
+                <text x="273" y="128" fill="#e8e4d2" text-anchor="middle">28億年後</text>
+              </g>
+              <!-- future sun -->
+              <circle cx="292" cy="52" r="10" fill="#ffb35c" opacity="0.35" />
+              <circle cx="292" cy="52" r="6" fill="#ffd94d" />
+              <!-- sparkle -->
+              <path d="M36 34 l1.7 4.5 4.5 1.7 -4.5 1.7 -1.7 4.5 -1.7 -4.5 -4.5 -1.7 4.5 -1.7 z" fill="#ffe9a8" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>地球68億年バイオマス変遷シミュレーター</h2>
+            <p>
+              過去40億年から未来28億年まで、地球全体のバイオマス構成の変遷をタイムラインでたどるシミュレーター
+            </p>
+            <div class="chips">
+              <span class="chip">過去40億年〜未来28億年</span>
+              <span class="chip">バイオマス構成の変遷</span>
+              <span class="chip">タイムラインでたどる</span>
+            </div>
+            <div class="meta">
+              <span class="author gemini">作：Gemini</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/dino-feather-dressup/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="bgDino" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f3e5c3" />
+                  <stop offset="1" stop-color="#cfe3c8" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#bgDino)" />
+              <!-- ground -->
+              <ellipse cx="160" cy="124" rx="160" ry="12" fill="#a9c795" />
+              <ellipse cx="150" cy="120" rx="105" ry="6" fill="#8fae7d" opacity="0.55" />
+              <!-- grass tufts -->
+              <g fill="none" stroke="#5d8a48" stroke-width="2" stroke-linecap="round">
+                <path d="M28 124 q1 -10 6 -15" />
+                <path d="M34 124 q4 -8 10 -11" />
+                <path d="M282 124 q1 -10 6 -15" />
+                <path d="M288 124 q4 -8 10 -11" />
+              </g>
+              <!-- tail feather fan -->
+              <g fill="none" stroke-linecap="round" stroke-width="5">
+                <path d="M44 78 Q 22 62 12 44" stroke="#2bb3a3" />
+                <path d="M42 84 Q 16 78 4 66" stroke="#ff7a59" />
+                <path d="M44 90 Q 20 94 8 104" stroke="#f2b63d" />
+                <path d="M50 94 Q 32 106 28 118" stroke="#f27ba7" />
+              </g>
+              <!-- dinosaur body -->
+              <path d="M36 84 C 58 70, 92 58, 126 54 C 156 50, 178 50, 194 42 L 210 26 C 217 20, 228 19, 235 24 L 248 31 L 236 37 C 229 41, 222 41, 216 45 L 208 62 C 204 72, 203 80, 205 88 L 209 116 L 198 116 L 191 92 C 172 99, 152 99, 138 93 L 133 118 L 122 118 L 117 90 C 92 94, 58 92, 36 84 Z" fill="#5b7a52" stroke="#3c5636" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- small arm -->
+              <path d="M202 84 q10 3 13 11" fill="none" stroke="#3c5636" stroke-width="2.4" stroke-linecap="round" />
+              <!-- eye -->
+              <circle cx="225" cy="29" r="2.2" fill="#22301e" />
+              <!-- head crest feathers -->
+              <g fill="none" stroke-linecap="round" stroke-width="3.4">
+                <path d="M212 24 Q 204 14 198 8" stroke="#ff7a59" />
+                <path d="M218 22 Q 216 10 214 4" stroke="#2bb3a3" />
+                <path d="M224 22 Q 228 12 232 6" stroke="#f2b63d" />
+              </g>
+              <!-- back feather tufts -->
+              <g stroke="#3c5636" stroke-width="0.8" stroke-linejoin="round">
+                <path d="M92 57 q-3 -13 5 -20 q5 11 -1 20 z" fill="#2bb3a3" />
+                <path d="M122 52 q-3 -13 5 -20 q5 11 -1 20 z" fill="#ff7a59" />
+                <path d="M152 50 q-3 -13 5 -20 q5 11 -1 20 z" fill="#f2b63d" />
+              </g>
+              <!-- feather patch on the flank -->
+              <g stroke="#3c5636" stroke-width="0.8" stroke-linejoin="round">
+                <path d="M138 66 q10 -3 16 4 q-8 6 -16 2 z" fill="#4aa8d8" />
+                <path d="M146 76 q10 -3 16 4 q-8 6 -16 2 z" fill="#2bb3a3" />
+                <path d="M136 84 q9 -2 14 4 q-7 5 -14 1 z" fill="#f27ba7" />
+              </g>
+              <!-- feather preset dots -->
+              <g stroke="#ffffff" stroke-width="1.6">
+                <circle cx="256" cy="114" r="6" fill="#2bb3a3" />
+                <circle cx="274" cy="114" r="6" fill="#ff7a59" />
+                <circle cx="292" cy="114" r="6" fill="#f2b63d" />
+              </g>
+              <!-- sparkle -->
+              <path d="M292 22 l1.7 4.5 4.5 1.7 -4.5 1.7 -1.7 4.5 -1.7 -4.5 -4.5 -1.7 4.5 -1.7 z" fill="#e8a33d" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>恐竜羽毛着せ替えラボ</h2>
+            <p>
+              恐竜など15種の古生物に、鳥類の羽毛プリセットを着せ替えて遊べるラボ
+            </p>
+            <div class="chips">
+              <span class="chip">古生物15種</span>
+              <span class="chip">鳥類の羽毛プリセット</span>
+              <span class="chip">着せ替え</span>
+            </div>
+            <div class="meta">
+              <span class="author gemini">作：Gemini</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/solar-neighborhood-3d/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="bgSolar" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#050a24" />
+                  <stop offset="1" stop-color="#16295e" />
+                </linearGradient>
+                <radialGradient id="glowSolar" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="#ffd94d" stop-opacity="0.55" />
+                  <stop offset="0.45" stop-color="#ffb35c" stop-opacity="0.22" />
+                  <stop offset="1" stop-color="#ffb35c" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#bgSolar)" />
+              <g fill="#ffffff">
+                <circle cx="22" cy="18" r="1.2" opacity="0.75" />
+                <circle cx="62" cy="52" r="1" opacity="0.5" />
+                <circle cx="98" cy="12" r="1.1" opacity="0.6" />
+                <circle cx="238" cy="14" r="1.2" opacity="0.7" />
+                <circle cx="298" cy="38" r="1.3" opacity="0.85" />
+                <circle cx="306" cy="104" r="1" opacity="0.55" />
+                <circle cx="30" cy="118" r="1.1" opacity="0.65" />
+                <circle cx="118" cy="128" r="1" opacity="0.5" />
+                <circle cx="262" cy="124" r="1" opacity="0.5" />
+              </g>
+              <!-- radius rings around the Sun (70 ly sphere, schematic) -->
+              <g fill="none" stroke="#7fb6d9" stroke-width="1.2" opacity="0.65">
+                <circle cx="160" cy="69" r="22" stroke-dasharray="4 4" />
+                <circle cx="160" cy="69" r="40" opacity="0.75" />
+                <circle cx="160" cy="69" r="58" stroke-dasharray="4 4" opacity="0.6" />
+              </g>
+              <ellipse cx="160" cy="69" rx="58" ry="20" fill="none" stroke="#7fb6d9" stroke-width="1" opacity="0.4" />
+              <!-- radius line to the 70 ly boundary -->
+              <line x1="160" y1="69" x2="218" y2="69" stroke="#ffe9a8" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.9" />
+              <circle cx="218" cy="69" r="2.2" fill="#ffe9a8" />
+              <text x="189" y="62" font-family="'Noto Sans JP', sans-serif" font-size="8.5" font-weight="700" fill="#ffe9a8" text-anchor="middle">70光年</text>
+              <!-- nearby stars -->
+              <g>
+                <circle cx="128" cy="44" r="2.4" fill="#ffffff" />
+                <circle cx="196" cy="38" r="2" fill="#ffd9a8" />
+                <circle cx="204" cy="92" r="2.6" fill="#ff9a7a" />
+                <circle cx="118" cy="96" r="2" fill="#bcd9ff" />
+                <circle cx="176" cy="106" r="1.8" fill="#ffffff" opacity="0.9" />
+                <circle cx="108" cy="69" r="1.7" fill="#ffe9a8" />
+                <circle cx="232" cy="52" r="1.6" fill="#ffffff" opacity="0.8" />
+              </g>
+              <!-- proper-motion trails -->
+              <g stroke="#8fd8ff" stroke-width="1.4" stroke-linecap="round" opacity="0.75">
+                <line x1="128" y1="44" x2="118" y2="38" />
+                <line x1="204" y1="92" x2="214" y2="98" />
+                <line x1="118" y1="96" x2="110" y2="102" />
+              </g>
+              <!-- the Sun at the centre -->
+              <circle cx="160" cy="69" r="26" fill="url(#glowSolar)" />
+              <circle cx="160" cy="69" r="9" fill="#ffd94d" />
+              <circle cx="160" cy="69" r="6.2" fill="#ffe9a8" />
+              <circle cx="157.8" cy="66.8" r="1.8" fill="#ffffff" opacity="0.85" />
+              <!-- sparkles -->
+              <path d="M46 28 l1.7 4.5 4.5 1.7 -4.5 1.7 -1.7 4.5 -1.7 -4.5 -4.5 -1.7 4.5 -1.7 z" fill="#ffe9a8" />
+              <path d="M278 88 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 z" fill="#ffe9a8" opacity="0.85" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>太陽近傍・星間空間3Dシミュレータ</h2>
+            <p>
+              太陽を中心にした半径70光年の星間空間を3Dで眺めるシミュレータ。恒星の固有運動で±10万年の時間を行き来しながら、近傍の星々の配置と動きを立体的にたどれる。
+            </p>
+            <div class="chips">
+              <span class="chip">半径70光年</span>
+              <span class="chip">太陽中心</span>
+              <span class="chip">±10万年</span>
+              <span class="chip">3Dで眺める</span>
+            </div>
+            <div class="meta">
+              <span class="author gemini">作：Gemini</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+
+        <a
+          class="card"
+          href="https://naway0141-source.github.io/yohen-tenmoku/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="bgYohen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#1c2a52" />
+                  <stop offset="1" stop-color="#2e4376" />
+                </linearGradient>
+                <linearGradient id="bowlYohen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#232c5c" />
+                  <stop offset="0.55" stop-color="#101736" />
+                  <stop offset="1" stop-color="#070b22" />
+                </linearGradient>
+                <radialGradient id="innerYohen" cx="0.5" cy="0.42" r="0.65">
+                  <stop offset="0" stop-color="#1a2450" />
+                  <stop offset="1" stop-color="#05081c" />
+                </radialGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#bgYohen)" />
+              <!-- furoshiki shippo pattern, kept faint -->
+              <g fill="none" stroke="#9fc0ff" stroke-width="1.1" opacity="0.22">
+                <circle cx="20" cy="10" r="26" />
+                <circle cx="72" cy="10" r="26" />
+                <circle cx="124" cy="10" r="26" />
+                <circle cx="176" cy="10" r="26" />
+                <circle cx="228" cy="10" r="26" />
+                <circle cx="280" cy="10" r="26" />
+                <circle cx="46" cy="52" r="26" />
+                <circle cx="274" cy="52" r="26" />
+                <circle cx="20" cy="94" r="26" />
+                <circle cx="72" cy="128" r="26" />
+                <circle cx="248" cy="128" r="26" />
+                <circle cx="300" cy="94" r="26" />
+              </g>
+              <!-- shadow under the bowl -->
+              <ellipse cx="160" cy="122" rx="72" ry="7" fill="#000000" opacity="0.35" />
+              <!-- bowl body -->
+              <path d="M86 50 C90 86, 116 108, 140 113 L180 113 C204 108, 230 86, 234 50 C210 62, 110 62, 86 50 Z" fill="url(#bowlYohen)" />
+              <!-- foot -->
+              <path d="M141 113 L179 113 L176 121 L144 121 Z" fill="#0a0f2c" />
+              <line x1="144" y1="121" x2="176" y2="121" stroke="#8a6f3c" stroke-width="1.6" />
+              <!-- rim and interior -->
+              <ellipse cx="160" cy="50" rx="74" ry="16" fill="url(#innerYohen)" stroke="#c9a86a" stroke-width="1.6" />
+              <ellipse cx="160" cy="50" rx="64" ry="12.5" fill="none" stroke="#3d4f96" stroke-width="1" opacity="0.7" />
+              <!-- star spots with iridescent halos, inside -->
+              <g fill="none" stroke-width="1.3">
+                <circle cx="122" cy="49" r="6" stroke="#7fd4ff" opacity="0.85" />
+                <circle cx="122" cy="49" r="3.8" stroke="#c792ff" opacity="0.9" />
+                <circle cx="160" cy="54" r="7" stroke="#8fd8ff" opacity="0.8" />
+                <circle cx="160" cy="54" r="4.4" stroke="#ffd94d" opacity="0.85" />
+                <circle cx="196" cy="47" r="5.4" stroke="#ff9ad5" opacity="0.8" />
+                <circle cx="196" cy="47" r="3.2" stroke="#7fd4ff" opacity="0.9" />
+              </g>
+              <g fill="#fff3c4">
+                <circle cx="122" cy="49" r="1.7" />
+                <circle cx="160" cy="54" r="2" />
+                <circle cx="196" cy="47" r="1.5" />
+                <circle cx="142" cy="45" r="1.1" opacity="0.85" />
+                <circle cx="180" cy="56" r="1.1" opacity="0.8" />
+              </g>
+              <!-- star spots on the outer wall -->
+              <g fill="none" stroke-width="1.3">
+                <circle cx="116" cy="80" r="6.4" stroke="#7fd4ff" opacity="0.8" />
+                <circle cx="116" cy="80" r="4" stroke="#c792ff" opacity="0.85" />
+                <circle cx="162" cy="90" r="7.4" stroke="#8fd8ff" opacity="0.75" />
+                <circle cx="162" cy="90" r="4.6" stroke="#ffd94d" opacity="0.8" />
+                <circle cx="206" cy="76" r="5.6" stroke="#ff9ad5" opacity="0.75" />
+                <circle cx="206" cy="76" r="3.4" stroke="#7fd4ff" opacity="0.85" />
+                <circle cx="140" cy="101" r="4.4" stroke="#c792ff" opacity="0.7" />
+                <circle cx="188" cy="100" r="4.8" stroke="#8fd8ff" opacity="0.7" />
+              </g>
+              <g fill="#fff3c4">
+                <circle cx="116" cy="80" r="1.8" />
+                <circle cx="162" cy="90" r="2.1" />
+                <circle cx="206" cy="76" r="1.6" />
+                <circle cx="140" cy="101" r="1.3" opacity="0.9" />
+                <circle cx="188" cy="100" r="1.4" opacity="0.9" />
+                <circle cx="134" cy="68" r="1.1" opacity="0.75" />
+                <circle cx="222" cy="92" r="1.1" opacity="0.7" />
+                <circle cx="98" cy="94" r="1" opacity="0.65" />
+              </g>
+              <!-- glaze highlight -->
+              <path d="M100 62 C104 84, 118 98, 134 105" fill="none" stroke="#bcd9ff" stroke-width="3" stroke-linecap="round" opacity="0.35" />
+              <!-- sparkles -->
+              <path d="M48 34 l1.7 4.5 4.5 1.7 -4.5 1.7 -1.7 4.5 -1.7 -4.5 -4.5 -1.7 4.5 -1.7 z" fill="#ffe9a8" opacity="0.9" />
+              <path d="M274 104 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 z" fill="#ffe9a8" opacity="0.8" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>曜変天目ジェネレータ</h2>
+            <p>
+              器と焼成条件を選んで窯入れ一発勝負。WebGLで焼き上がる星斑と虹暈を、ぐりぐり回して光の移ろいごと眺めるジェネレータ。背景は風呂敷柄（唐草・波千鳥・七宝）。
+            </p>
+            <div class="chips">
+              <span class="chip">窯入れ一発勝負</span>
+              <span class="chip">星斑と虹暈</span>
+              <span class="chip">ぐりぐり回せる</span>
+              <span class="chip">風呂敷柄3種</span>
+            </div>
+            <div class="meta">
+              <span class="author gemini">作：Gemini &amp; Muse</span>
+              <span class="play">▶ あそぶ</span>
+            </div>
+          </div>
+        </a>
+        <a
+          class="card"
+          id="workshopCard"
+          href="#workshop"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 320 138" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+              <defs>
+                <linearGradient id="bgMarble" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#101736" />
+                  <stop offset="1" stop-color="#1d2a52" />
+                </linearGradient>
+              </defs>
+              <rect width="320" height="138" fill="url(#bgMarble)" />
+              <!-- liquid marble swirls: red and blue paint curling inward -->
+              <g fill="none" stroke-linecap="round">
+                <path d="M-10 30 C60 6 110 44 96 78 C84 108 40 112 30 92 C22 76 44 64 56 76" stroke="#c62828" stroke-width="13" opacity="0.9" />
+                <path d="M330 108 C262 132 212 94 226 60 C238 30 282 26 292 46 C300 62 278 74 266 62" stroke="#2b5ea7" stroke-width="13" opacity="0.9" />
+                <path d="M-6 112 C54 96 78 118 118 104 C150 93 158 66 140 50" stroke="#e8eef7" stroke-width="6" opacity="0.75" />
+                <path d="M326 26 C266 42 242 20 202 34 C170 45 162 72 180 88" stroke="#f2b63d" stroke-width="6" opacity="0.8" />
+                <path d="M60 128 C104 116 128 130 168 120" stroke="#c62828" stroke-width="7" opacity="0.65" />
+                <path d="M152 18 C196 8 220 24 260 12" stroke="#2b5ea7" stroke-width="7" opacity="0.65" />
+              </g>
+              <!-- silhouette assembling at the centre: a cat -->
+              <g fill="#ffe9a8">
+                <path d="M138 52 L132 30 L152 42 C157 40 163 40 168 42 L188 30 L182 52 C190 60 193 70 191 82 C188 100 176 110 160 110 C144 110 132 100 129 82 C127 70 130 60 138 52 Z" />
+              </g>
+              <g fill="#101736">
+                <circle cx="148" cy="74" r="3.2" />
+                <circle cx="172" cy="74" r="3.2" />
+                <path d="M156 86 Q160 90 164 86" fill="none" stroke="#101736" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+              <!-- Fourier epicycles, the other tab -->
+              <g fill="none" stroke="#8fd8ff" stroke-width="1.6" opacity="0.9">
+                <circle cx="272" cy="104" r="17" />
+                <circle cx="287" cy="94" r="9" />
+                <circle cx="293" cy="101" r="4.5" />
+                <polyline points="272,104 287,94 293,101" stroke="#ffe9a8" />
+              </g>
+              <circle cx="293" cy="101" r="2.6" fill="#ffe9a8" />
+              <path d="M34 24 l1.7 4.5 4.5 1.7 -4.5 1.7 -1.7 4.5 -1.7 -4.5 -4.5 -1.7 4.5 -1.7 z" fill="#ffe9a8" opacity="0.9" />
+            </svg>
+          </div>
+          <div class="body">
+            <h2>この絵なんだ？工房</h2>
+            <p>
+              「この絵なんだ？」シリーズの制作工房。タブで2方式を切り替えられる：液体に描いた絵の具を流体シミュレーションでかき混ぜて逆再生する「逆回しマーブル」（ウ●トラマンのオープニング風）と、輪郭を回転円の重ね合わせで描いていく「フーリエ描画」。好きな画像をアップロードして、回転数や粘度などのパラメタを調整し、4択クイズにして、おどろおどろしいBGM付きの縦型動画で書き出せる。
+            </p>
+            <div class="chips">
+              <span class="chip">逆回しマーブル（流体）</span>
+              <span class="chip">フーリエ描画</span>
+              <span class="chip">画像アップロード</span>
+              <span class="chip">回転数・粘度を調整</span>
+              <span class="chip">4択クイズ</span>
+              <span class="chip">BGM付き動画書き出し</span>
+            </div>
+            <div class="meta">
+              <span class="author tama">作：タマ（Muse）</span>
+              <span class="play">▶ 工房をひらく</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <section id="workshop" hidden aria-label="この絵なんだ？工房">
+        <div class="ws-topbar">
+          <button class="ws-btn" id="wsBack" type="button">← ゲーム集へもどる</button>
+          <div>
+            <h2>この絵なんだ？工房</h2>
+            <p>液体に描いた絵の具を流体シミュレーションでかき混ぜて逆再生する「逆回しマーブル」（ウ●トラマンのオープニング風）と、輪郭を回転円の重ね合わせで描く「フーリエ描画」。素材とパラメタを決めて、4択クイズの縦型動画に書き出せます。</p>
+          </div>
+        </div>
+
+        <div class="ws-tabs" role="tablist" aria-label="変換方式">
+          <button class="ws-btn active" id="wsTabFluid" type="button" role="tab" aria-selected="true">逆回しマーブル（流体）</button>
+          <button class="ws-btn" id="wsTabFourier" type="button" role="tab" aria-selected="false">フーリエ描画</button>
+        </div>
+
+        <div class="ws-layout">
+          <div class="ws-stage">
+            <canvas id="wsCanvas" width="540" height="960" aria-label="クイズ映像プレビュー"></canvas>
+            <input id="wsScrub" type="range" min="0" max="1000" step="1" value="0" aria-label="再生位置" />
+            <div class="ws-transport">
+              <button class="ws-btn primary" id="wsPlay" type="button">▶ 再生</button>
+              <button class="ws-btn warn" id="wsReveal" type="button">答えを見る</button>
+              <button class="ws-btn" id="wsBgm" type="button" aria-pressed="true">BGM：ON（試聴）</button>
+            </div>
+            <div class="ws-choices" id="wsChoices" aria-label="4択"></div>
+            <div class="ws-status" id="wsStatus" aria-live="polite">工房をひらいています…</div>
+            <button class="ws-btn primary" id="wsExport" type="button">720×1280 縦型動画を書き出す（BGM付き）</button>
+            <a class="ws-download" id="wsDownload" hidden download>書き出した動画をダウンロード</a>
+          </div>
+
+          <div class="ws-controls">
+            <div class="ws-card">
+              <h3>素材（シルエット）</h3>
+              <div class="ws-row" id="wsPresets">
+                <button class="ws-btn active" type="button" data-preset="cat">猫</button>
+                <button class="ws-btn" type="button" data-preset="fuji">富士山</button>
+                <button class="ws-btn" type="button" data-preset="star">星</button>
+                <button class="ws-btn" type="button" data-preset="heart">ハート</button>
+                <button class="ws-btn" type="button" data-preset="rocket">ロケット</button>
+              </div>
+              <label class="ws-drop" id="wsDrop">
+                画像をここにドラッグ＆ドロップ、またはタップして選択<br />
+                <span class="ws-note">背景との色差（または透明度）からシルエットを自動抽出します</span>
+                <input id="wsFile" type="file" accept="image/*" />
+              </label>
+              <div class="ws-slider">
+                <div class="ws-slider-head"><span>抽出のしきい値（色差）</span><span class="val" id="wsThresholdVal">40</span></div>
+                <input id="wsThreshold" type="range" min="8" max="140" step="1" value="40" />
+              </div>
+              <div class="ws-grid2">
+                <label class="ws-field">文字シルエット
+                  <input id="wsText" type="text" value="猫" maxlength="6" />
+                </label>
+                <div class="ws-field"><span>&nbsp;</span>
+                  <button class="ws-btn" id="wsTextApply" type="button">文字を素材にする</button>
+                </div>
+              </div>
+              <p class="ws-note">現在の素材：<span id="wsMaterialName">猫（プリセット）</span></p>
+            </div>
+
+            <div class="ws-card" id="wsFluidPanel">
+              <h3>逆回しマーブル — 流体パラメタ</h3>
+              <p class="ws-note">2次元非圧縮Navier–Stokes（圧力射影＋MacCormack移流）で絵の具を実際に攪拌し、その映像を逆再生します。計算は160ステップ、圧力射影は24反復です。</p>
+              <div class="ws-slider">
+                <div class="ws-slider-head"><span>回転数（攪拌子の周回）</span><span class="val" id="wsRotVal">2.00 回</span></div>
+                <input id="wsRot" type="range" min="0.25" max="4" step="0.25" value="2" />
+              </div>
+              <div class="ws-slider">
+                <div class="ws-slider-head"><span>粘度</span><span class="val" id="wsViscVal">10 mPa·s</span></div>
+                <input id="wsVisc" type="range" min="0" max="100" step="1" value="50" />
+              </div>
+              <div class="ws-slider">
+                <div class="ws-slider-head"><span>攪拌子の数</span><span class="val" id="wsStirrersVal">3</span></div>
+                <input id="wsStirrers" type="range" min="1" max="6" step="1" value="3" />
+              </div>
+              <div class="ws-slider">
+                <div class="ws-slider-head"><span>攪拌強さ</span><span class="val" id="wsStrengthVal">1.00</span></div>
+                <input id="wsStrength" type="range" min="0.2" max="2" step="0.05" value="1" />
+              </div>
+              <div class="ws-slider">
+                <div class="ws-slider-head"><span>拡散（絵の具のにじみ）</span><span class="val" id="wsDiffusionVal">10%</span></div>
+                <input id="wsDiffusion" type="range" min="0" max="100" step="1" value="10" />
+              </div>
+              <div class="ws-grid2">
+                <label class="ws-field">格子解像度
+                  <select id="wsGrid">
+                    <option value="80">80（最速・スマホ向け）</option>
+                    <option value="96" selected>96（標準）</option>
+                    <option value="128">128（高精細・重い）</option>
+                  </select>
+                </label>
+                <label class="ws-field">乱数の種
+                  <input id="wsSeed" type="number" value="12345" step="1" />
+                </label>
+              </div>
+              <div class="ws-row">
+                <button class="ws-btn" id="wsSeedDice" type="button">種をランダムに</button>
+                <button class="ws-btn primary" id="wsCompute" type="button">攪拌を計算する</button>
+              </div>
+              <div class="ws-progress" aria-hidden="true"><div id="wsComputeBar"></div></div>
+              <p class="ws-note" id="wsComputePct">未計算</p>
+            </div>
+
+            <div class="ws-card" id="wsFourierPanel" hidden>
+              <h3>フーリエ描画 — パラメタ</h3>
+              <p class="ws-note">マーチングスクエア法で輪郭（穴・複数の輪郭にも対応）を抽出し、FFTの項を振幅の大きい順に増やしながらエピサイクル（回転円の重ね合わせ）で描きます。</p>
+              <div class="ws-slider">
+                <div class="ws-slider-head"><span>最大項数</span><span class="val" id="wsTermsVal">80</span></div>
+                <input id="wsTerms" type="range" min="3" max="200" step="1" value="80" />
+              </div>
+              <div class="ws-grid2">
+                <label class="ws-field">項の増え方
+                  <select id="wsGrowth">
+                    <option value="exp" selected>ゆっくり→一気に</option>
+                    <option value="linear">一定ペース</option>
+                    <option value="sqrt">最初に一気→ゆっくり</option>
+                  </select>
+                </label>
+                <div class="ws-field"><span>回転円（エピサイクル）</span>
+                  <button class="ws-btn active" id="wsCircles" type="button" aria-pressed="true">表示中</button>
+                </div>
+              </div>
+              <div class="ws-slider">
+                <div class="ws-slider-head"><span>周回数</span><span class="val" id="wsLoopsVal">1</span></div>
+                <input id="wsLoops" type="range" min="1" max="4" step="1" value="1" />
+              </div>
+              <div class="ws-slider">
+                <div class="ws-slider-head"><span>軌跡の長さ</span><span class="val" id="wsTrailVal">100%</span></div>
+                <input id="wsTrail" type="range" min="10" max="100" step="5" value="100" />
+              </div>
+              <button class="ws-btn primary" id="wsFourierCompute" type="button">輪郭を抽出してFFT</button>
+              <p class="ws-note" id="wsFourierInfo">このタブを開くと輪郭抽出とFFTを計算します。</p>
+            </div>
+
+            <div class="ws-card">
+              <h3>共通 — テーマ・問い・書き出し</h3>
+              <div class="ws-row" id="wsThemes"></div>
+              <label class="ws-field">問い
+                <input id="wsQuestion" type="text" value="この絵なんだ？" maxlength="24" />
+              </label>
+              <div class="ws-grid2">
+                <label class="ws-field">選択肢1<input class="ws-choice-input" type="text" value="猫" maxlength="12" /></label>
+                <label class="ws-field">選択肢2<input class="ws-choice-input" type="text" value="犬" maxlength="12" /></label>
+                <label class="ws-field">選択肢3<input class="ws-choice-input" type="text" value="うさぎ" maxlength="12" /></label>
+                <label class="ws-field">選択肢4<input class="ws-choice-input" type="text" value="くま" maxlength="12" /></label>
+              </div>
+              <div class="ws-grid2">
+                <label class="ws-field">正解
+                  <select id="wsCorrect">
+                    <option value="0" selected>選択肢1</option>
+                    <option value="1">選択肢2</option>
+                    <option value="2">選択肢3</option>
+                    <option value="3">選択肢4</option>
+                  </select>
+                </label>
+                <label class="ws-field">再生・書き出し時間
+                  <select id="wsDuration">
+                    <option value="6">6秒</option>
+                    <option value="10" selected>10秒</option>
+                    <option value="15">15秒</option>
+                  </select>
+                </label>
+              </div>
+              <p class="ws-note">BGMは低弦ドローン＋合唱風パッド＋ティンパニのオリジナル合成（Dm→B♭→Gm→A）。書き出しは端末が対応する形式（MP4優先、なければWebM）を自動選択します。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        GitHub Pages版ポータル：
+        <a href="https://naway0141-source.github.io/" target="_blank" rel="noopener">naway0141-source.github.io</a><br />
+        コード置き場：
+        <a href="https://github.com/naway0141-source" target="_blank" rel="noopener">github.com/naway0141-source</a>
+      </footer>
+    </main>
+
+    <script>
+      "use strict";
+      // 背景：瞬く星＋たまに流れ星（GitHub Pages版ポータルと同じ演出）
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var darkMode = window.matchMedia("(prefers-color-scheme: dark)");
+      var cv = document.getElementById("bg");
+      var cx = cv.getContext("2d");
+      var W = 0, H = 0, stars = [], meteors = [];
+      function resize() {
+        W = window.innerWidth; H = window.innerHeight;
+        cv.width = W; cv.height = H;
+        stars = [];
+        var n = Math.floor((W * H) / 9000);
+        for (var i = 0; i < n; i++) {
+          stars.push({
+            x: Math.random() * W, y: Math.random() * H,
+            r: 0.4 + Math.random() * 1.2,
+            p: Math.random() * 6.28, s: 0.4 + Math.random()
+          });
+        }
+      }
+      window.addEventListener("resize", resize);
+      resize();
+      function drawStars(t) {
+        var dark = darkMode.matches;
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i];
+          var tw = reduceMotion ? 0.75 : 0.5 + 0.5 * Math.sin(t * 0.001 * s.s + s.p);
+          cx.globalAlpha = tw * (dark ? 0.95 : 0.45);
+          cx.fillStyle = dark ? "#eaf2ff" : "#7d94c4";
+          cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.29); cx.fill();
+        }
+        cx.globalAlpha = 1;
+      }
+      function frame(t) {
+        cx.clearRect(0, 0, W, H);
+        drawStars(t);
+        if (!reduceMotion) {
+          if (Math.random() < 0.004 && meteors.length < 2) {
+            meteors.push({
+              x: W * (0.3 + Math.random() * 0.6), y: H * Math.random() * 0.25,
+              vx: -(300 + Math.random() * 250), vy: 200 + Math.random() * 120,
+              born: t
+            });
+          }
+          meteors = meteors.filter(function (m) { return t - m.born < 1600; });
+          var dark = darkMode.matches;
+          for (var j = 0; j < meteors.length; j++) {
+            var m = meteors[j];
+            var dt = (t - m.born) / 1000;
+            var x = m.x + m.vx * dt, y = m.y + m.vy * dt;
+            var sp = Math.hypot(m.vx, m.vy);
+            var tx = x - (m.vx / sp) * 110, ty = y - (m.vy / sp) * 110;
+            var lg = cx.createLinearGradient(tx, ty, x, y);
+            var col = dark ? "210,230,255" : "90,120,190";
+            lg.addColorStop(0, "rgba(" + col + ",0)");
+            lg.addColorStop(1, "rgba(" + col + ",0.9)");
+            cx.strokeStyle = lg; cx.lineWidth = 2; cx.lineCap = "round";
+            cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(x, y); cx.stroke();
+          }
+          requestAnimationFrame(frame);
+        }
+      }
+      if (reduceMotion) {
+        drawStars(0);
+        window.addEventListener("resize", function () { drawStars(0); });
+      } else {
+        requestAnimationFrame(frame);
+      }
+    </script>
+      <script>
+      "use strict";
+      // ===== この絵なんだ？工房（内蔵） =====
+      // 遅延初期化：カードを開くまで工房の計算・描画は一切実行しない。
+      (function () {
+        var card = document.getElementById("workshopCard");
+        var section = document.getElementById("workshop");
+        if (!card || !section) return;
+
+        var initialized = false;
+        var els = {};
+        var state = {
+          mode: "fluid", // "fluid" | "fourier"
+          theme: "op",
+          materialName: "猫（プリセット）",
+          progress: 0,
+          playing: false,
+          revealed: false,
+          judgedCorrect: false,
+          bgmEnabled: true,
+          fluidReady: false,
+          fluidDirty: true,
+          computing: false,
+          computeToken: 0,
+          fourierReady: false,
+          fourierDirty: true,
+          showCircles: true,
+          exporting: false
+        };
+
+        var THEMES = {
+          op:     { label: "赤×青OP風",     bg: "#101d4d", bgMid: "#b91f2d", fg: "#f4f6ff", edge: "#ffd94d", text: "#ffffff", sub: "#c7d2fe" },
+          coffee: { label: "ミルク×コーヒー", bg: "#2a140b", bgMid: "#7a4322", fg: "#fff3dd", edge: "#d9a05a", text: "#fff7ea", sub: "#e8c9a8" },
+          indigo: { label: "群青×金粉",       bg: "#0a1030", bgMid: "#274b9f", fg: "#f6ce62", edge: "#9fd8ff", text: "#ffffff", sub: "#b9ccff" },
+          toxic:  { label: "深緑×紫",         bg: "#071a12", bgMid: "#6d28a8", fg: "#b6ff5e", edge: "#ff5ea8", text: "#f2ffe8", sub: "#b8e6c9" }
+        };
+
+        var PRESETS = {
+          cat:    { name: "猫",     choices: ["猫", "犬", "うさぎ", "くま"] },
+          fuji:   { name: "富士山", choices: ["富士山", "桜島", "阿蘇山", "浅間山"] },
+          star:   { name: "星",     choices: ["星", "月", "太陽", "彗星"] },
+          heart:  { name: "ハート", choices: ["ハート", "しずく", "りんご", "いちご"] },
+          rocket: { name: "ロケット", choices: ["ロケット", "飛行機", "ミサイル", "人工衛星"] }
+        };
+
+        // ---------- 小道具 ----------
+        function $(id) { return document.getElementById(id); }
+        function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        function hexRgb(hex) {
+          return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+        }
+        function mulberry32(seed) {
+          var a = seed >>> 0;
+          return function () {
+            a |= 0; a = (a + 0x6D2B79F5) | 0;
+            var t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+        function setStatus(msg, tone) {
+          els.status.textContent = msg;
+          els.status.className = "ws-status" + (tone ? " " + tone : "");
+        }
+
+        // ---------- 素材（シルエットマスク 512×512、白＝前景） ----------
+        var MASK = 512;
+        var maskCanvas = null, maskCtx = null;
+        var tintedCanvas = null; // テーマ色で塗ったシルエット（正解表示用）
+        var uploadedImage = null;
+
+        function ensureMask() {
+          if (!maskCanvas) {
+            maskCanvas = document.createElement("canvas");
+            maskCanvas.width = MASK; maskCanvas.height = MASK;
+            maskCtx = maskCanvas.getContext("2d", { willReadFrequently: true });
+            tintedCanvas = document.createElement("canvas");
+            tintedCanvas.width = MASK; tintedCanvas.height = MASK;
+          }
+        }
+        function refreshTint() {
+          ensureMask();
+          var c = tintedCanvas.getContext("2d");
+          c.clearRect(0, 0, MASK, MASK);
+          c.globalCompositeOperation = "source-over";
+          c.fillStyle = THEMES[state.theme].fg;
+          c.fillRect(0, 0, MASK, MASK);
+          c.globalCompositeOperation = "destination-in";
+          c.drawImage(maskCanvas, 0, 0);
+          c.globalCompositeOperation = "source-over";
+        }
+        function materialChanged(name) {
+          state.materialName = name;
+          els.materialName.textContent = name;
+          state.fluidDirty = true;
+          state.fourierDirty = true;
+          state.revealed = false;
+          state.judgedCorrect = false;
+          clearChoiceMarks();
+          refreshTint();
+          if (state.mode === "fourier") computeFourier();
+          computeFluid();
+        }
+
+        function drawPreset(key) {
+          ensureMask();
+          var c = maskCtx;
+          c.clearRect(0, 0, MASK, MASK);
+          c.fillStyle = "#ffffff";
+          c.strokeStyle = "#ffffff";
+          if (key === "cat") {
+            c.beginPath(); // 左耳
+            c.moveTo(128, 226); c.lineTo(146, 74); c.lineTo(238, 158); c.closePath(); c.fill();
+            c.beginPath(); // 右耳
+            c.moveTo(384, 226); c.lineTo(366, 74); c.lineTo(274, 158); c.closePath(); c.fill();
+            c.beginPath(); c.ellipse(256, 292, 158, 142, 0, 0, Math.PI * 2); c.fill();
+            c.globalCompositeOperation = "destination-out";
+            c.beginPath(); c.ellipse(196, 282, 17, 24, 0, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.ellipse(316, 282, 17, 24, 0, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.ellipse(256, 332, 13, 9, 0, 0, Math.PI * 2); c.fill();
+            c.globalCompositeOperation = "source-over";
+          } else if (key === "fuji") {
+            c.beginPath();
+            c.moveTo(36, 416); c.lineTo(196, 132); c.lineTo(316, 132); c.lineTo(476, 416);
+            c.closePath(); c.fill();
+            c.globalCompositeOperation = "destination-out"; // 雪冠の切れ込み
+            c.beginPath();
+            c.moveTo(196, 132); c.lineTo(316, 132); c.lineTo(336, 176);
+            c.lineTo(300, 160); c.lineTo(276, 188); c.lineTo(248, 158);
+            c.lineTo(224, 186); c.lineTo(198, 162); c.lineTo(176, 176);
+            c.closePath(); c.fill();
+            c.globalCompositeOperation = "source-over";
+          } else if (key === "star") {
+            c.beginPath();
+            for (var i = 0; i < 10; i++) {
+              var r = i % 2 === 0 ? 196 : 80;
+              var a = -Math.PI / 2 + i * Math.PI / 5;
+              var x = 256 + r * Math.cos(a), y = 262 + r * Math.sin(a);
+              if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+            }
+            c.closePath(); c.fill();
+          } else if (key === "heart") {
+            c.beginPath();
+            c.moveTo(256, 448);
+            c.bezierCurveTo(96, 330, 56, 232, 56, 168);
+            c.bezierCurveTo(56, 92, 116, 52, 176, 52);
+            c.bezierCurveTo(220, 52, 248, 76, 256, 104);
+            c.bezierCurveTo(264, 76, 292, 52, 336, 52);
+            c.bezierCurveTo(396, 52, 456, 92, 456, 168);
+            c.bezierCurveTo(456, 232, 416, 330, 256, 448);
+            c.closePath(); c.fill();
+          } else if (key === "rocket") {
+            c.beginPath(); // 胴体
+            c.moveTo(256, 36);
+            c.bezierCurveTo(322, 110, 340, 210, 332, 330);
+            c.lineTo(180, 330);
+            c.bezierCurveTo(172, 210, 190, 110, 256, 36);
+            c.closePath(); c.fill();
+            c.beginPath(); // 左フィン
+            c.moveTo(186, 268); c.lineTo(104, 400); c.lineTo(188, 392); c.closePath(); c.fill();
+            c.beginPath(); // 右フィン
+            c.moveTo(326, 268); c.lineTo(408, 400); c.lineTo(324, 392); c.closePath(); c.fill();
+            c.beginPath(); // 炎
+            c.moveTo(216, 348); c.lineTo(256, 470); c.lineTo(296, 348); c.closePath(); c.fill();
+            c.globalCompositeOperation = "destination-out"; // 窓
+            c.beginPath(); c.arc(256, 196, 42, 0, Math.PI * 2); c.fill();
+            c.globalCompositeOperation = "source-over";
+          }
+        }
+
+        function drawTextMask(text) {
+          ensureMask();
+          var c = maskCtx;
+          c.clearRect(0, 0, MASK, MASK);
+          c.fillStyle = "#ffffff";
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          var size = 400;
+          var font = function (s) { return "800 " + s + "px 'M PLUS Rounded 1c','Noto Sans JP',sans-serif"; };
+          c.font = font(size);
+          while (size > 40 && c.measureText(text).width > MASK * 0.86) {
+            size -= 16; c.font = font(size);
+          }
+          c.fillText(text, MASK / 2, MASK / 2 + size * 0.03);
+        }
+
+        function extractFromImage(img) {
+          ensureMask();
+          var tmp = document.createElement("canvas");
+          tmp.width = MASK; tmp.height = MASK;
+          var tc = tmp.getContext("2d", { willReadFrequently: true });
+          var scale = Math.min(MASK / img.naturalWidth, MASK / img.naturalHeight);
+          var w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+          tc.drawImage(img, (MASK - w) / 2, (MASK - h) / 2, w, h);
+          var data = tc.getImageData(0, 0, MASK, MASK).data;
+          var threshold = parseFloat(els.threshold.value);
+          // 四隅の平均色＝背景色とみなす
+          var corners = [[6, 6], [MASK - 7, 6], [6, MASK - 7], [MASK - 7, MASK - 7]];
+          var bg = [0, 0, 0], bgAlpha = 0;
+          corners.forEach(function (p) {
+            var i = (p[1] * MASK + p[0]) * 4;
+            bg[0] += data[i] / 4; bg[1] += data[i + 1] / 4; bg[2] += data[i + 2] / 4;
+            bgAlpha += data[i + 3] / 4;
+          });
+          var useAlpha = bgAlpha < 200; // 背景が透明ならアルファで抜く
+          var out = maskCtx.createImageData(MASK, MASK);
+          var fgCount = 0;
+          var vals = new Float32Array(MASK * MASK);
+          for (var px = 0; px < MASK * MASK; px++) {
+            var j = px * 4, v;
+            if (useAlpha) {
+              v = data[j + 3] / 255;
+            } else {
+              var dr = data[j] - bg[0], dg = data[j + 1] - bg[1], db = data[j + 2] - bg[2];
+              var dist = Math.sqrt(dr * dr + dg * dg + db * db);
+              v = clamp((dist - threshold * 0.55) / (threshold * 0.9), 0, 1);
+            }
+            vals[px] = v;
+            if (v > 0.5) fgCount++;
+          }
+          var invert = fgCount > MASK * MASK * 0.62; // 前景が大半なら反転
+          for (var q = 0; q < MASK * MASK; q++) {
+            var vv = invert ? 1 - vals[q] : vals[q];
+            var k = q * 4;
+            out.data[k] = 255; out.data[k + 1] = 255; out.data[k + 2] = 255;
+            out.data[k + 3] = Math.round(vv * 255);
+          }
+          maskCtx.clearRect(0, 0, MASK, MASK);
+          maskCtx.putImageData(out, 0, 0);
+        }
+
+        // ---------- 流体（安定流体法：圧力射影＋MacCormack移流） ----------
+        var FLUID_STEPS = 160;
+        var fluid = { n: 0, framesA: [], framesB: [] };
+        var previewDye = null; // 計算中の途中経過 {n,a,b}
+
+        function fluidParams() {
+          var viscSlider = parseFloat(els.visc.value); // 0..100 → 1..100 mPa·s（対数）
+          return {
+            rotations: parseFloat(els.rot.value),
+            viscosity: Math.pow(10, viscSlider / 50), // 1..100
+            stirrers: parseInt(els.stirrers.value, 10),
+            strength: parseFloat(els.strength.value),
+            diffusion: parseFloat(els.diffusion.value) / 100,
+            n: parseInt(els.grid.value, 10),
+            seed: parseInt(els.seed.value, 10) || 0
+          };
+        }
+
+        function sampleField(f, n, x, y) {
+          x = clamp(x, 0, n - 1.001); y = clamp(y, 0, n - 1.001);
+          var x0 = x | 0, y0 = y | 0;
+          var fx = x - x0, fy = y - y0;
+          var i = y0 * n + x0;
+          var top = f[i] + (f[i + 1] - f[i]) * fx;
+          var bot = f[i + n] + (f[i + n + 1] - f[i + n]) * fx;
+          return top + (bot - top) * fy;
+        }
+
+        // MacCormack移流：順方向→逆方向→誤差補正、近傍min/maxでクランプ
+        function advectMacCormack(src, u, v, n, dt, fwd, back, dst) {
+          var x, y, i;
+          for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
+            i = y * n + x;
+            fwd[i] = sampleField(src, n, x - u[i] * dt, y - v[i] * dt);
+          }
+          for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
+            i = y * n + x;
+            back[i] = sampleField(fwd, n, x + u[i] * dt, y + v[i] * dt);
+          }
+          for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
+            i = y * n + x;
+            var sx = clamp(Math.round(x - u[i] * dt), 1, n - 2);
+            var sy = clamp(Math.round(y - v[i] * dt), 1, n - 2);
+            var si = sy * n + sx;
+            var mn = Math.min(src[si], src[si - 1], src[si + 1], src[si - n], src[si + n]);
+            var mx = Math.max(src[si], src[si - 1], src[si + 1], src[si - n], src[si + n]);
+            dst[i] = clamp(fwd[i] + 0.5 * (src[i] - back[i]), mn, mx);
+          }
+        }
+        function advectSimple(src, u, v, n, dt, dst) {
+          for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+            var i = y * n + x;
+            dst[i] = sampleField(src, n, x - u[i] * dt, y - v[i] * dt);
+          }
+        }
+        function diffuseField(src, n, coeff, dst) {
+          dst.set(src);
+          if (coeff <= 0.0005) return;
+          for (var y = 1; y < n - 1; y++) for (var x = 1; x < n - 1; x++) {
+            var i = y * n + x;
+            dst[i] = src[i] + coeff * (src[i - 1] + src[i + 1] + src[i - n] + src[i + n] - 4 * src[i]);
+          }
+        }
+        function project(u, v, p, div, n) {
+          var x, y, i;
+          for (y = 1; y < n - 1; y++) for (x = 1; x < n - 1; x++) {
+            i = y * n + x;
+            div[i] = 0.5 * (u[i + 1] - u[i - 1] + v[i + n] - v[i - n]);
+          }
+          for (var iter = 0; iter < 24; iter++) {
+            for (y = 1; y < n - 1; y++) for (x = 1; x < n - 1; x++) {
+              i = y * n + x;
+              p[i] = 0.25 * (p[i - 1] + p[i + 1] + p[i - n] + p[i + n] - div[i]);
+            }
+            // 圧力は壁でノイマン条件
+            for (x = 0; x < n; x++) { p[x] = p[x + n]; p[(n - 1) * n + x] = p[(n - 2) * n + x]; }
+            for (y = 0; y < n; y++) { p[y * n] = p[y * n + 1]; p[y * n + n - 1] = p[y * n + n - 2]; }
+          }
+          for (y = 1; y < n - 1; y++) for (x = 1; x < n - 1; x++) {
+            i = y * n + x;
+            u[i] -= 0.5 * (p[i + 1] - p[i - 1]);
+            v[i] -= 0.5 * (p[i + n] - p[i - n]);
+          }
+          // 壁では法線速度ゼロ
+          for (x = 0; x < n; x++) { u[x] = 0; v[x] = 0; u[(n - 1) * n + x] = 0; v[(n - 1) * n + x] = 0; }
+          for (y = 0; y < n; y++) { u[y * n] = 0; v[y * n] = 0; u[y * n + n - 1] = 0; v[y * n + n - 1] = 0; }
+        }
+
+        function quantize(f) {
+          var out = new Uint8Array(f.length);
+          for (var i = 0; i < f.length; i++) out[i] = Math.round(clamp(f[i], 0, 1) * 255);
+          return out;
+        }
+
+        function computeFluid() {
+          var token = ++state.computeToken;
+          state.computing = true;
+          state.fluidReady = false;
+          stopPlayback();
+          var prm = fluidParams();
+          var n = prm.n, size = n * n;
+          var rng = mulberry32(prm.seed);
+
+          // 初期絵の具：A＝シルエット、B＝背景の縞模様（マーブルになる）
+          ensureMask();
+          var small = document.createElement("canvas");
+          small.width = n; small.height = n;
+          var sc = small.getContext("2d", { willReadFrequently: true });
+          sc.drawImage(maskCanvas, 0, 0, n, n);
+          var alpha = sc.getImageData(0, 0, n, n).data;
+          var dyeA = new Float32Array(size), dyeB = new Float32Array(size);
+          var stripePhase = rng() * Math.PI * 2;
+          for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+            var i = y * n + x;
+            var a = alpha[i * 4 + 3] / 255;
+            dyeA[i] = a;
+            var stripe = 0.5 + 0.5 * Math.sin((x * 0.55 + y * 0.22) * (Math.PI * 2 / n) * 3 + stripePhase);
+            stripe = stripe * stripe * (3 - 2 * stripe);
+            dyeB[i] = (1 - a) * stripe;
+          }
+
+          var u = new Float32Array(size), v = new Float32Array(size);
+          var u0 = new Float32Array(size), v0 = new Float32Array(size);
+          var p = new Float32Array(size), div = new Float32Array(size);
+          var fwd = new Float32Array(size), back = new Float32Array(size);
+          var tmp = new Float32Array(size);
+
+          var stirrers = [];
+          for (var s = 0; s < prm.stirrers; s++) {
+            stirrers.push({
+              radius: n * (0.16 + rng() * 0.22),
+              phase: rng() * Math.PI * 2,
+              dir: (s % 2 === 0 ? 1 : -1) * (rng() < 0.25 ? -1 : 1),
+              speed: 0.7 + rng() * 0.6,
+              sigma: n * (0.07 + rng() * 0.04)
+            });
+          }
+          var nu = 0.002 + (Math.log10(prm.viscosity) / 2) * 0.16; // 粘度→速度拡散
+          var damping = 1 - (0.0008 + (Math.log10(prm.viscosity) / 2) * 0.006);
+          var dyeDiff = prm.diffusion * 0.16;
+
+          var framesA = [quantize(dyeA)], framesB = [quantize(dyeB)];
+          var step = 0;
+          els.compute.disabled = true;
+          setStatus("攪拌を計算中… 0%", "");
+
+          function doStep() {
+            // 攪拌子：中心の周りを周回しながら流れを引きずる
+            var cx = n / 2, cy = n / 2;
+            for (var si = 0; si < stirrers.length; si++) {
+              var st = stirrers[si];
+              var omega = st.dir * prm.rotations * Math.PI * 2 * st.speed / FLUID_STEPS;
+              var ang = st.phase + omega * step;
+              var sx = cx + Math.cos(ang) * st.radius;
+              var sy = cy + Math.sin(ang) * st.radius;
+              var tvx = -Math.sin(ang) * omega * st.radius * prm.strength;
+              var tvy = Math.cos(ang) * omega * st.radius * prm.strength;
+              var reach = Math.ceil(st.sigma * 2.6);
+              var x0 = Math.max(1, Math.floor(sx - reach)), x1 = Math.min(n - 2, Math.ceil(sx + reach));
+              var y0 = Math.max(1, Math.floor(sy - reach)), y1 = Math.min(n - 2, Math.ceil(sy + reach));
+              for (var yy = y0; yy <= y1; yy++) for (var xx = x0; xx <= x1; xx++) {
+                var dx = xx - sx, dy = yy - sy;
+                var w = Math.exp(-(dx * dx + dy * dy) / (2 * st.sigma * st.sigma));
+                if (w < 0.01) continue;
+                var idx = yy * n + xx;
+                // 攪拌子の移動方向へ引きずる＋攪拌子周りの渦
+                var swirl = st.dir * prm.strength * 0.55 * w;
+                var dist = Math.sqrt(dx * dx + dy * dy) + 1;
+                var gx = tvx + (-dy / dist) * swirl * st.sigma * 0.35;
+                var gy = tvy + (dx / dist) * swirl * st.sigma * 0.35;
+                var k = clamp(w * 0.5 * prm.strength, 0, 0.85);
+                u[idx] += (gx - u[idx]) * k;
+                v[idx] += (gy - v[idx]) * k;
+              }
+            }
+            // 速度の移流・粘性拡散・減衰
+            advectSimple(u, u, v, n, 1, u0);
+            advectSimple(v, u, v, n, 1, v0);
+            diffuseField(u0, n, nu, u);
+            diffuseField(v0, n, nu, v);
+            for (var i2 = 0; i2 < size; i2++) { u[i2] *= damping; v[i2] *= damping; }
+            // 非圧縮化（圧力射影）
+            project(u, v, p, div, n);
+            // 絵の具の移流（MacCormack）と拡散
+            advectMacCormack(dyeA, u, v, n, 1, fwd, back, tmp);
+            diffuseField(tmp, n, dyeDiff, dyeA);
+            advectMacCormack(dyeB, u, v, n, 1, fwd, back, tmp);
+            diffuseField(tmp, n, dyeDiff, dyeB);
+            framesA.push(quantize(dyeA));
+            framesB.push(quantize(dyeB));
+            step++;
+          }
+
+          return new Promise(function (resolve) {
+            function batch() {
+              if (token !== state.computeToken) { resolve(false); return; }
+              var perBatch = n >= 128 ? 2 : (n >= 96 ? 3 : 5);
+              for (var b = 0; b < perBatch && step < FLUID_STEPS; b++) doStep();
+              var pct = Math.round(step / FLUID_STEPS * 100);
+              els.computeBar.style.width = pct + "%";
+              els.computePct.textContent = "攪拌計算中… " + pct + "%（" + step + " / " + FLUID_STEPS + " ステップ、格子 " + n + "×" + n + "）";
+              setStatus("攪拌を計算中… " + pct + "%", "");
+              previewDye = { n: n, a: framesA[framesA.length - 1], b: framesB[framesB.length - 1] };
+              drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, 0);
+              if (step < FLUID_STEPS) {
+                setTimeout(batch, 0); // 制御を返して固まらせない
+              } else {
+                previewDye = null;
+                fluid = { n: n, framesA: framesA, framesB: framesB };
+                state.computing = false;
+                state.fluidReady = true;
+                state.fluidDirty = false;
+                state.progress = 0;
+                state.revealed = false;
+                els.compute.disabled = false;
+                els.computePct.textContent = "計算完了：" + FLUID_STEPS + "ステップ、格子 " + n + "×" + n + "、フレーム " + framesA.length + " 枚をキャッシュ済み（再生30fps）";
+                setStatus("攪拌完了。▶再生で逆回しマーブルが始まります", "gold");
+                syncScrub();
+                drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, 0);
+                resolve(true);
+              }
+            }
+            batch();
+          });
+        }
+
+        // ---------- フーリエ（マーチングスクエア＋FFT＋エピサイクル） ----------
+        var fourier = { contours: [] }; // {dc, terms:[{freq,re,im,amp}], totalVar}
+
+        function fft(re, im) {
+          var n = re.length, i, j, len, ang;
+          for (i = 1, j = 0; i < n; i++) {
+            var bit = n >> 1;
+            for (; j & bit; bit >>= 1) j ^= bit;
+            j ^= bit;
+            if (i < j) {
+              var tr = re[i]; re[i] = re[j]; re[j] = tr;
+              var ti = im[i]; im[i] = im[j]; im[j] = ti;
+            }
+          }
+          for (len = 2; len <= n; len <<= 1) {
+            ang = -2 * Math.PI / len;
+            var wr = Math.cos(ang), wi = Math.sin(ang);
+            for (i = 0; i < n; i += len) {
+              var cwr = 1, cwi = 0;
+              for (j = 0; j < len / 2; j++) {
+                var ur = re[i + j], ui = im[i + j];
+                var vr = re[i + j + len / 2] * cwr - im[i + j + len / 2] * cwi;
+                var vi = re[i + j + len / 2] * cwi + im[i + j + len / 2] * cwr;
+                re[i + j] = ur + vr; im[i + j] = ui + vi;
+                re[i + j + len / 2] = ur - vr; im[i + j + len / 2] = ui - vi;
+                var nwr = cwr * wr - cwi * wi;
+                cwi = cwr * wi + cwi * wr; cwr = nwr;
+              }
+            }
+          }
+        }
+
+        function extractContours() {
+          ensureMask();
+          var M = 256;
+          var small = document.createElement("canvas");
+          small.width = M; small.height = M;
+          var sc = small.getContext("2d", { willReadFrequently: true });
+          sc.drawImage(maskCanvas, 0, 0, M, M);
+          var alpha = sc.getImageData(0, 0, M, M).data;
+          var val = new Float32Array(M * M);
+          for (var i = 0; i < M * M; i++) val[i] = alpha[i * 4 + 3] / 255;
+          for (var b = 0; b < M; b++) { // 境界は必ず外側
+            val[b] = 0; val[(M - 1) * M + b] = 0; val[b * M] = 0; val[b * M + M - 1] = 0;
+          }
+          var iso = 0.5;
+          var segments = [];
+          function edgePoint(x, y, edge, tl, tr, br, bl) {
+            var t;
+            if (edge === 0) { t = (iso - tl) / (tr - tl); return [x + t, y]; }          // 上
+            if (edge === 1) { t = (iso - tr) / (br - tr); return [x + 1, y + t]; }      // 右
+            if (edge === 2) { t = (iso - bl) / (br - bl); return [x + t, y + 1]; }      // 下
+            t = (iso - tl) / (bl - tl); return [x, y + t];                              // 左
+          }
+          // ケース表（TL=1,TR=2,BR=4,BL=8）：辺の組 [上0,右1,下2,左3]
+          var TABLE = {
+            1: [[3, 0]], 2: [[0, 1]], 3: [[3, 1]], 4: [[1, 2]],
+            6: [[0, 2]], 7: [[3, 2]], 8: [[3, 2]], 9: [[0, 2]],
+            11: [[1, 2]], 12: [[3, 1]], 13: [[0, 1]], 14: [[3, 0]]
+          };
+          for (var y = 0; y < M - 1; y++) for (var x = 0; x < M - 1; x++) {
+            var tl = val[y * M + x], tr = val[y * M + x + 1];
+            var bl = val[(y + 1) * M + x], br = val[(y + 1) * M + x + 1];
+            var code = (tl >= iso ? 1 : 0) | (tr >= iso ? 2 : 0) | (br >= iso ? 4 : 0) | (bl >= iso ? 8 : 0);
+            if (code === 0 || code === 15) continue;
+            var pairs;
+            if (code === 5 || code === 10) { // 鞍点：中心値で決める
+              var center = (tl + tr + br + bl) / 4 >= iso;
+              if (code === 5) pairs = center ? [[0, 1], [3, 2]] : [[3, 0], [1, 2]];
+              else pairs = center ? [[3, 0], [1, 2]] : [[0, 1], [3, 2]];
+            } else {
+              pairs = TABLE[code];
+            }
+            if (!pairs) continue;
+            for (var pi = 0; pi < pairs.length; pi++) {
+              segments.push([
+                edgePoint(x, y, pairs[pi][0], tl, tr, br, bl),
+                edgePoint(x, y, pairs[pi][1], tl, tr, br, bl)
+              ]);
+            }
+          }
+          // 線分をつないで閉曲線にする
+          function key(pt) { return Math.round(pt[0] * 512) + ":" + Math.round(pt[1] * 512); }
+          var adj = {};
+          segments.forEach(function (seg, idx) {
+            [0, 1].forEach(function (e) {
+              var k = key(seg[e]);
+              if (!adj[k]) adj[k] = [];
+              adj[k].push({ seg: idx, end: e });
+            });
+          });
+          var used = new Uint8Array(segments.length);
+          var contours = [];
+          for (var si = 0; si < segments.length; si++) {
+            if (used[si]) continue;
+            used[si] = 1;
+            var pts = [segments[si][0], segments[si][1]];
+            var guard = 0;
+            while (guard++ < segments.length + 2) {
+              var last = pts[pts.length - 1];
+              var cands = adj[key(last)] || [];
+              var next = null;
+              for (var ci = 0; ci < cands.length; ci++) {
+                if (!used[cands[ci].seg]) { next = cands[ci]; break; }
+              }
+              if (!next) break;
+              used[next.seg] = 1;
+              pts.push(segments[next.seg][1 - next.end]);
+              if (key(pts[pts.length - 1]) === key(pts[0])) break;
+            }
+            if (pts.length >= 12) {
+              // 256格子 → 512マスク座標へ
+              contours.push(pts.map(function (pt) { return [pt[0] * 2, pt[1] * 2]; }));
+            }
+          }
+          function perimeter(pts) {
+            var s = 0;
+            for (var i = 1; i < pts.length; i++) {
+              s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+            }
+            return s;
+          }
+          contours.sort(function (a, b2) { return perimeter(b2) - perimeter(a); });
+          return contours.slice(0, 12);
+        }
+
+        function resampleClosed(pts, count) {
+          var segLen = [], total = 0, i;
+          for (i = 0; i < pts.length; i++) {
+            var a = pts[i], b = pts[(i + 1) % pts.length];
+            var d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            segLen.push(d); total += d;
+          }
+          var out = [], seg = 0, segStart = 0;
+          for (i = 0; i < count; i++) {
+            var target = total * i / count;
+            while (seg < pts.length - 1 && segStart + segLen[seg] < target) {
+              segStart += segLen[seg]; seg++;
+            }
+            var a2 = pts[seg], b2 = pts[(seg + 1) % pts.length];
+            var t = segLen[seg] > 0 ? (target - segStart) / segLen[seg] : 0;
+            out.push([lerp(a2[0], b2[0], t), lerp(a2[1], b2[1], t)]);
+          }
+          return out;
+        }
+
+        function computeFourier() {
+          var raw = extractContours();
+          var contours = raw.map(function (pts) {
+            var count = pts.length > 220 ? 512 : 256;
+            var rs = resampleClosed(pts, count);
+            var re = new Float64Array(count), im = new Float64Array(count);
+            rs.forEach(function (pt, i) { re[i] = pt[0]; im[i] = pt[1]; });
+            fft(re, im);
+            var dc = { re: re[0] / count, im: im[0] / count };
+            var terms = [], totalVar = 0;
+            for (var k = 1; k < count; k++) {
+              var freq = k <= count / 2 ? k : k - count;
+              var cr = re[k] / count, cim = im[k] / count;
+              var amp = Math.hypot(cr, cim);
+              totalVar += amp * amp;
+              terms.push({ freq: freq, re: cr, im: cim, amp: amp });
+            }
+            terms.sort(function (a, b) { return b.amp - a.amp; });
+            return { dc: dc, terms: terms, totalVar: totalVar, points: pts.length };
+          });
+          fourier = { contours: contours };
+          state.fourierReady = contours.length > 0;
+          state.fourierDirty = false;
+          updateFourierInfo();
+          if (!state.fourierReady) {
+            setStatus("輪郭が見つかりませんでした。別の素材を試してください", "bad");
+          }
+          drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, state.progress);
+          return state.fourierReady;
+        }
+
+        function termsShownAt(phase) {
+          var maxTerms = parseInt(els.terms.value, 10);
+          if (phase >= 1) return maxTerms;
+          var f;
+          if (els.growth.value === "linear") f = phase;
+          else if (els.growth.value === "sqrt") f = Math.sqrt(phase);
+          else f = Math.pow(phase, 2.2);
+          return Math.max(1, Math.round(maxTerms * f));
+        }
+        function fourierRms(shown) {
+          if (!fourier.contours.length) return 0;
+          var err = 0, weight = 0;
+          fourier.contours.forEach(function (c) {
+            var kept = 0;
+            for (var i = 0; i < Math.min(shown, c.terms.length); i++) kept += c.terms[i].amp * c.terms[i].amp;
+            err += Math.max(0, c.totalVar - kept) * c.points;
+            weight += c.points;
+          });
+          return Math.sqrt(err / Math.max(1, weight));
+        }
+        function updateFourierInfo() {
+          if (!fourier.contours.length) {
+            els.fourierInfo.textContent = "輪郭：0 本";
+            return;
+          }
+          var shown = termsShownAt(Math.min(1, state.progress / 0.85));
+          els.fourierInfo.textContent =
+            "輪郭 " + fourier.contours.length + " 本（穴・複数輪郭対応）／表示中 " + shown +
+            " 項／近似誤差RMS " + fourierRms(shown).toFixed(1) + " px（512pxマスク換算）";
+        }
+        function epicyclePoint(contour, shown, t) {
+          var x = contour.dc.re, y = contour.dc.im;
+          var upto = Math.min(shown, contour.terms.length);
+          for (var i = 0; i < upto; i++) {
+            var term = contour.terms[i];
+            var ang = term.freq * Math.PI * 2 * t;
+            var ca = Math.cos(ang), sa = Math.sin(ang);
+            x += term.re * ca - term.im * sa;
+            y += term.re * sa + term.im * ca;
+          }
+          return [x, y];
+        }
+
+        // ---------- 描画（プレビュー540×960／書き出し720×1280共通） ----------
+        var dyeCanvas = null, dyeCtx = null, dyeImage = null, dyeCanvasN = 0;
+        function renderDye(n, frameA, frameB, theme) {
+          if (!dyeCanvas || dyeCanvasN !== n) {
+            dyeCanvas = document.createElement("canvas");
+            dyeCanvas.width = n; dyeCanvas.height = n;
+            dyeCtx = dyeCanvas.getContext("2d");
+            dyeImage = dyeCtx.createImageData(n, n);
+            dyeCanvasN = n;
+          }
+          var bg = hexRgb(theme.bg), mid = hexRgb(theme.bgMid);
+          var fg = hexRgb(theme.fg), edge = hexRgb(theme.edge);
+          var d = dyeImage.data;
+          for (var i = 0; i < n * n; i++) {
+            var a = frameA[i] / 255, b = frameB[i] / 255;
+            var r = lerp(bg[0], mid[0], b), g = lerp(bg[1], mid[1], b), bl = lerp(bg[2], mid[2], b);
+            var ef = Math.max(0, 1 - Math.abs(a - 0.45) * 4) * 0.38;
+            r = lerp(r, edge[0], ef); g = lerp(g, edge[1], ef); bl = lerp(bl, edge[2], ef);
+            var fs = clamp(a * 1.12, 0, 1);
+            r = lerp(r, fg[0], fs); g = lerp(g, fg[1], fs); bl = lerp(bl, fg[2], fs);
+            var j = i * 4;
+            d[j] = r; d[j + 1] = g; d[j + 2] = bl; d[j + 3] = 255;
+          }
+          dyeCtx.putImageData(dyeImage, 0, 0);
+          return dyeCanvas;
+        }
+
+        function roundRectPath(c, x, y, w, h, r) {
+          c.beginPath();
+          c.moveTo(x + r, y);
+          c.arcTo(x + w, y, x + w, y + h, r);
+          c.arcTo(x + w, y + h, x, y + h, r);
+          c.arcTo(x, y + h, x, y, r);
+          c.arcTo(x, y, x + w, y, r);
+          c.closePath();
+        }
+
+        function drawScene(c, W, H, progress) {
+          var theme = THEMES[state.theme];
+          var scale = W / 720;
+          var grad = c.createLinearGradient(0, 0, 0, H);
+          grad.addColorStop(0, theme.bg);
+          grad.addColorStop(1, "#05070f");
+          c.fillStyle = grad;
+          c.fillRect(0, 0, W, H);
+
+          // 問い
+          c.fillStyle = theme.text;
+          c.textAlign = "center";
+          c.textBaseline = "middle";
+          c.font = "800 " + Math.round(52 * scale) + "px 'M PLUS Rounded 1c','Noto Sans JP',sans-serif";
+          c.fillText(els.question.value || "この絵なんだ？", W / 2, 84 * scale, W * 0.92);
+          c.fillStyle = theme.sub;
+          c.font = "700 " + Math.round(25 * scale) + "px 'Noto Sans JP',sans-serif";
+          c.fillText(state.mode === "fluid" ? "逆回しマーブル" : "フーリエ描画", W / 2, 140 * scale);
+
+          // 絵のエリア（正方形）
+          var size = W * 0.86;
+          var ax = (W - size) / 2, ay = H * 0.155;
+          c.save();
+          roundRectPath(c, ax, ay, size, size, 26 * scale);
+          c.clip();
+          var phase = clamp(progress / 0.85, 0, 1); // 最後の15%は正解表示
+          if (state.mode === "fluid") {
+            var frame = null;
+            if (previewDye) {
+              frame = previewDye;
+            } else if (fluid.framesA.length) {
+              var idx = Math.round((1 - phase) * (fluid.framesA.length - 1));
+              frame = { n: fluid.n, a: fluid.framesA[idx], b: fluid.framesB[idx] };
+            }
+            if (frame) {
+              c.imageSmoothingEnabled = true;
+              c.drawImage(renderDye(frame.n, frame.a, frame.b, theme), ax, ay, size, size);
+            } else {
+              c.fillStyle = theme.bg; c.fillRect(ax, ay, size, size);
+            }
+          } else {
+            c.fillStyle = theme.bg;
+            c.fillRect(ax, ay, size, size);
+            // 背景の渦の飾り
+            c.strokeStyle = theme.bgMid;
+            c.globalAlpha = 0.55;
+            c.lineWidth = 16 * scale;
+            c.lineCap = "round";
+            c.beginPath(); c.arc(ax + size * 0.16, ay + size * 0.2, size * 0.17, 0.4, 4.4); c.stroke();
+            c.beginPath(); c.arc(ax + size * 0.86, ay + size * 0.82, size * 0.15, 3.4, 7.2); c.stroke();
+            c.globalAlpha = 1;
+            if (progress >= 0.85 && tintedCanvas) {
+              c.drawImage(tintedCanvas, ax, ay, size, size);
+            } else if (fourier.contours.length) {
+              var shown = termsShownAt(phase);
+              var loops = parseInt(els.loops.value, 10);
+              var trail = parseFloat(els.trail.value) / 100;
+              var tNow = (phase * loops) % 1;
+              if (phase >= 1) tNow = 1;
+              var mapX = function (v) { return ax + v / MASK * size; };
+              var mapY = function (v) { return ay + v / MASK * size; };
+              fourier.contours.forEach(function (contour, ci) {
+                var samples = 260;
+                c.strokeStyle = theme.fg;
+                c.lineWidth = Math.max(2, 4.5 * scale);
+                c.lineJoin = "round";
+                c.beginPath();
+                for (var si = 0; si <= samples; si++) {
+                  var tt = tNow - trail + trail * si / samples;
+                  var pt = epicyclePoint(contour, shown, ((tt % 1) + 1) % 1);
+                  if (si === 0) c.moveTo(mapX(pt[0]), mapY(pt[1]));
+                  else c.lineTo(mapX(pt[0]), mapY(pt[1]));
+                }
+                c.stroke();
+                // エピサイクル（最大の輪郭だけ、項数が多いときは先頭24項まで円を描く）
+                if (state.showCircles && ci === 0) {
+                  var cxp = contour.dc.re, cyp = contour.dc.im;
+                  var upto = Math.min(shown, contour.terms.length, 24);
+                  for (var ti = 0; ti < upto; ti++) {
+                    var term = contour.terms[ti];
+                    var ang = term.freq * Math.PI * 2 * tNow;
+                    var ca = Math.cos(ang), sa = Math.sin(ang);
+                    var nx = cxp + term.re * ca - term.im * sa;
+                    var ny = cyp + term.re * sa + term.im * ca;
+                    c.strokeStyle = theme.edge;
+                    c.globalAlpha = 0.5;
+                    c.lineWidth = Math.max(1, 1.6 * scale);
+                    c.beginPath();
+                    c.arc(mapX(cxp), mapY(cyp), term.amp / MASK * size, 0, Math.PI * 2);
+                    c.stroke();
+                    c.globalAlpha = 0.85;
+                    c.beginPath();
+                    c.moveTo(mapX(cxp), mapY(cyp));
+                    c.lineTo(mapX(nx), mapY(ny));
+                    c.stroke();
+                    c.globalAlpha = 1;
+                    cxp = nx; cyp = ny;
+                  }
+                  c.fillStyle = theme.edge;
+                  c.beginPath();
+                  c.arc(mapX(cxp), mapY(cyp), 6 * scale, 0, Math.PI * 2);
+                  c.fill();
+                }
+              });
+            }
+          }
+          c.restore();
+          c.strokeStyle = theme.edge;
+          c.lineWidth = 3 * scale;
+          roundRectPath(c, ax, ay, size, size, 26 * scale);
+          c.stroke();
+
+          // 選択肢（動画にも焼き込む）
+          var choices = choiceTexts();
+          var correct = parseInt(els.correct.value, 10);
+          var boxW = (W * 0.86 - 18 * scale) / 2, boxH = 82 * scale;
+          var startY = ay + size + 42 * scale;
+          c.font = "800 " + Math.round(34 * scale) + "px 'M PLUS Rounded 1c','Noto Sans JP',sans-serif";
+          choices.forEach(function (label, i) {
+            var bx = ax + (i % 2) * (boxW + 18 * scale);
+            var by = startY + Math.floor(i / 2) * (boxH + 18 * scale);
+            var isAnswer = progress >= 0.85 && i === correct;
+            c.fillStyle = isAnswer ? theme.edge : "rgba(255,255,255,0.1)";
+            roundRectPath(c, bx, by, boxW, boxH, 16 * scale);
+            c.fill();
+            c.strokeStyle = isAnswer ? theme.edge : theme.sub;
+            c.lineWidth = 2 * scale;
+            c.stroke();
+            c.fillStyle = isAnswer ? "#141021" : theme.text;
+            c.fillText(label, bx + boxW / 2, by + boxH / 2, boxW * 0.92);
+          });
+          c.fillStyle = theme.sub;
+          c.font = "700 " + Math.round(23 * scale) + "px 'Noto Sans JP',sans-serif";
+          c.fillText("この絵なんだ？工房", W / 2, H - 44 * scale);
+        }
+
+        function choiceTexts() {
+          var out = [];
+          els.choiceInputs.forEach(function (input, i) {
+            out.push(input.value.trim() || ("選択肢" + (i + 1)));
+          });
+          return out;
+        }
+        function clearChoiceMarks() {
+          if (!els.choices) return;
+          Array.prototype.forEach.call(els.choices.children, function (btn) {
+            btn.classList.remove("correct", "wrong");
+          });
+        }
+        function renderChoiceButtons() {
+          els.choices.innerHTML = "";
+          choiceTexts().forEach(function (label, i) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "ws-btn ws-choice";
+            btn.textContent = label;
+            btn.addEventListener("click", function () { judge(i, btn); });
+            els.choices.appendChild(btn);
+          });
+        }
+        function judge(i, btn) {
+          var correct = parseInt(els.correct.value, 10);
+          if (i === correct) {
+            clearChoiceMarks();
+            btn.classList.add("correct");
+            state.judgedCorrect = true;
+            reveal();
+            setStatus("大正解！「" + choiceTexts()[i] + "」でした", "gold");
+          } else {
+            btn.classList.add("wrong");
+            setStatus("おしい！「" + choiceTexts()[i] + "」ではありません。もう少し収束させてみよう", "bad");
+          }
+        }
+        function reveal() {
+          stopPlayback();
+          state.progress = 1;
+          state.revealed = true;
+          syncScrub();
+          drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, 1);
+          updateFourierInfo();
+        }
+        function syncScrub() {
+          els.scrub.value = Math.round(state.progress * 1000);
+        }
+
+        // ---------- BGM合成（低弦ドローン＋合唱風パッド＋ティンパニ） ----------
+        var audio = { ctx: null, master: null, sources: [], streamDest: null };
+        function ensureAudio() {
+          if (!audio.ctx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            audio.ctx = new AC();
+            var comp = audio.ctx.createDynamicsCompressor();
+            comp.connect(audio.ctx.destination);
+            audio.master = audio.ctx.createGain();
+            audio.master.gain.value = 0.85;
+            audio.master.connect(comp);
+            audio.comp = comp;
+          }
+          if (audio.ctx.state === "suspended") audio.ctx.resume();
+          return audio.ctx;
+        }
+        function stopBgm() {
+          audio.sources.forEach(function (s) {
+            try { s.stop(); } catch (e) { /* 停止済み */ }
+          });
+          audio.sources = [];
+          audio.endsAt = 0;
+          if (audio.streamDest && audio.master) {
+            try { audio.master.disconnect(audio.streamDest); } catch (e) { /* 未接続 */ }
+            audio.streamDest = null;
+          }
+        }
+        // Dm → B♭ → Gm → A（オリジナル進行）
+        var CHORDS = [
+          { root: 73.42, tones: [146.83, 174.61, 220.0] },   // Dm
+          { root: 58.27, tones: [116.54, 146.83, 174.61] },  // B♭
+          { root: 98.0,  tones: [196.0, 233.08, 293.66] },   // Gm
+          { root: 55.0,  tones: [110.0, 138.59, 164.81] }    // A
+        ];
+        function scheduleBgm(duration, offset) {
+          var ctx = ensureAudio();
+          if (!ctx) return;
+          stopBgm();
+          var t0 = ctx.currentTime + 0.06;
+          audio.endsAt = t0 + (duration - offset) + 1.6;
+          var barLen = duration / 4;
+          function env(gainNode, start, dur, peak, attack) {
+            var g = gainNode.gain;
+            g.setValueAtTime(0.0001, start);
+            g.exponentialRampToValueAtTime(Math.max(peak, 0.0002), start + Math.min(attack, dur * 0.4));
+            g.setValueAtTime(Math.max(peak, 0.0002), Math.max(start + attack, start + dur - Math.min(0.6, dur * 0.3)));
+            g.exponentialRampToValueAtTime(0.0001, start + dur);
+          }
+          function tone(type, freq, start, dur, peak, attack, filterType, filterFreq) {
+            if (dur <= 0.05) return;
+            var osc = ctx.createOscillator();
+            osc.type = type; osc.frequency.value = freq;
+            var g = ctx.createGain();
+            var node = osc;
+            if (filterType) {
+              var f = ctx.createBiquadFilter();
+              f.type = filterType; f.frequency.value = filterFreq; f.Q.value = 0.7;
+              osc.connect(f); node = f;
+            }
+            node.connect(g); g.connect(audio.master);
+            env(g, start, dur, peak, attack);
+            osc.start(start); osc.stop(start + dur + 0.1);
+            audio.sources.push(osc);
+          }
+          function timpani(freq, start, peak) {
+            var osc = ctx.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq * 1.6, start);
+            osc.frequency.exponentialRampToValueAtTime(freq, start + 0.16);
+            var g = ctx.createGain();
+            g.gain.setValueAtTime(peak, start);
+            g.gain.exponentialRampToValueAtTime(0.0001, start + 0.9);
+            osc.connect(g); g.connect(audio.master);
+            osc.start(start); osc.stop(start + 1);
+            audio.sources.push(osc);
+          }
+          CHORDS.forEach(function (chord, bar) {
+            var barStart = bar * barLen, barEnd = barStart + barLen;
+            if (barEnd <= offset) return;
+            var start = t0 + Math.max(0, barStart - offset);
+            var dur = barEnd - Math.max(barStart, offset);
+            // 低弦ドローン（ルート＋5度、わずかにデチューン）
+            tone("sawtooth", chord.root, start, dur, 0.11, 0.5, "lowpass", 320);
+            tone("sawtooth", chord.root * 1.003, start, dur, 0.07, 0.5, "lowpass", 300);
+            tone("sawtooth", chord.root * 1.5, start, dur, 0.05, 0.6, "lowpass", 380);
+            // 合唱風パッド（フォルマントっぽいバンドパス）
+            chord.tones.forEach(function (freq) {
+              tone("triangle", freq, start, dur, 0.045, 0.9, "bandpass", 820);
+              tone("sawtooth", freq * 1.004, start, dur, 0.02, 0.9, "bandpass", 1150);
+            });
+            // ティンパニ（小節頭と裏拍）
+            [0, barLen * 0.5, barLen * 0.75].forEach(function (hit, hi) {
+              var at = barStart + hit;
+              if (at < offset) return;
+              timpani(chord.root * 2, t0 + (at - offset), hi === 0 ? 0.32 : 0.18);
+            });
+          });
+          // 最後の解決音
+          if (duration > offset) {
+            tone("sawtooth", 73.42, t0 + (duration - offset) - 0.02, 1.4, 0.1, 0.05, "lowpass", 420);
+            timpani(146.83, t0 + (duration - offset) - 0.02, 0.36);
+          }
+        }
+
+        // ---------- 再生（30fps） ----------
+        var playRaf = 0, playStartAt = 0, playStartProgress = 0, lastDrawAt = 0;
+        function durationSec() { return parseFloat(els.duration.value); }
+        function stopPlayback() {
+          if (playRaf) cancelAnimationFrame(playRaf);
+          playRaf = 0;
+          if (state.playing) {
+            state.playing = false;
+            els.play.textContent = "▶ 再生";
+            stopBgm();
+          }
+        }
+        function startPlayback() {
+          if (state.mode === "fluid" && !state.fluidReady) {
+            setStatus("先に攪拌の計算が終わるまで待ってください", "bad");
+            return;
+          }
+          if (state.mode === "fourier" && !state.fourierReady) computeFourier();
+          if (state.progress >= 1) { state.progress = 0; state.revealed = false; clearChoiceMarks(); }
+          state.playing = true;
+          els.play.textContent = "⏸ 一時停止";
+          playStartAt = performance.now();
+          playStartProgress = state.progress;
+          lastDrawAt = 0;
+          if (state.bgmEnabled) scheduleBgm(durationSec(), state.progress * durationSec());
+          setStatus(state.mode === "fluid" ? "逆再生中… 絵の具が集まってきます" : "フーリエ描画中… 項が増えていきます", "");
+          var tick = function (now) {
+            if (!state.playing) return;
+            var elapsed = (now - playStartAt) / 1000;
+            state.progress = clamp(playStartProgress + elapsed / durationSec(), 0, 1);
+            if (now - lastDrawAt >= 1000 / 30 || state.progress >= 1) {
+              lastDrawAt = now;
+              syncScrub();
+              drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, state.progress);
+              if (state.mode === "fourier") updateFourierInfo();
+            }
+            if (state.progress >= 1) {
+              state.playing = false;
+              playRaf = 0;
+              els.play.textContent = "▶ もう一度再生";
+              state.revealed = true;
+              setStatus("正解は「" + choiceTexts()[parseInt(els.correct.value, 10)] + "」でした！", "gold");
+              return;
+            }
+            playRaf = requestAnimationFrame(tick);
+          };
+          playRaf = requestAnimationFrame(tick);
+        }
+
+        // ---------- 動画書き出し（720×1280、BGM付き） ----------
+        function pickMime() {
+          if (typeof MediaRecorder === "undefined") return null;
+          var candidates = [
+            "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+            "video/mp4",
+            "video/webm;codecs=vp9,opus",
+            "video/webm;codecs=vp8,opus",
+            "video/webm"
+          ];
+          for (var i = 0; i < candidates.length; i++) {
+            if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i];
+          }
+          return "";
+        }
+        function exportVideo() {
+          if (state.exporting) return;
+          var mime = pickMime();
+          if (mime === null) {
+            setStatus("この端末のブラウザは動画書き出し（MediaRecorder）に対応していません", "bad");
+            return;
+          }
+          var begin = function () {
+            if (state.mode === "fourier" && !state.fourierReady) computeFourier();
+            stopPlayback();
+            state.exporting = true;
+            els.exportBtn.disabled = true;
+            els.download.hidden = true;
+            var out = document.createElement("canvas");
+            out.width = 720; out.height = 1280;
+            var octx = out.getContext("2d");
+            var stream = out.captureStream(30);
+            if (state.bgmEnabled) {
+              var ctx = ensureAudio();
+              if (ctx) {
+                audio.streamDest = ctx.createMediaStreamDestination();
+                audio.master.connect(audio.streamDest);
+                audio.streamDest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
+              }
+            }
+            var recorder;
+            try {
+              recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined);
+            } catch (e) {
+              state.exporting = false;
+              els.exportBtn.disabled = false;
+              stopBgm();
+              setStatus("動画書き出しを開始できませんでした：" + e.message, "bad");
+              return;
+            }
+            var chunks = [];
+            recorder.ondataavailable = function (ev) { if (ev.data.size) chunks.push(ev.data); };
+            recorder.onstop = function () {
+              stopBgm();
+              state.exporting = false;
+              els.exportBtn.disabled = false;
+              var type = recorder.mimeType || mime || "video/webm";
+              var ext = type.indexOf("mp4") >= 0 ? "mp4" : "webm";
+              var blob = new Blob(chunks, { type: type });
+              var url = URL.createObjectURL(blob);
+              els.download.href = url;
+              els.download.download = "kono-e-nanda-" + state.mode + "." + ext;
+              els.download.textContent = "書き出した動画をダウンロード（" + ext.toUpperCase() + "、" +
+                (blob.size / 1024 / 1024).toFixed(1) + " MB）";
+              els.download.hidden = false;
+              setStatus("書き出し完了。下のボタンからダウンロードできます", "good");
+              state.progress = 1;
+              syncScrub();
+              drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, 1);
+            };
+            var dur = durationSec();
+            drawScene(octx, 720, 1280, 0);
+            recorder.start(250);
+            if (state.bgmEnabled) scheduleBgm(dur, 0);
+            var started = performance.now();
+            var last = 0;
+            var frame = function (now) {
+              var p = clamp((now - started) / 1000 / dur, 0, 1);
+              if (now - last >= 1000 / 30 || p >= 1) {
+                last = now;
+                drawScene(octx, 720, 1280, p);
+                state.progress = p;
+                syncScrub();
+                drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, p);
+                setStatus("動画を書き出し中… " + Math.round(p * 100) + "%（720×1280）", "");
+              }
+              if (p < 1) requestAnimationFrame(frame);
+              else setTimeout(function () { recorder.stop(); }, 350);
+            };
+            requestAnimationFrame(frame);
+          };
+          if (state.mode === "fluid" && !state.fluidReady) {
+            setStatus("攪拌を計算してから書き出します…", "");
+            computeFluid().then(function (ok) { if (ok) begin(); });
+          } else {
+            begin();
+          }
+        }
+
+        // ---------- 初期化（カードを開いたときだけ） ----------
+        function setMode(mode) {
+          state.mode = mode;
+          els.tabFluid.classList.toggle("active", mode === "fluid");
+          els.tabFourier.classList.toggle("active", mode === "fourier");
+          els.tabFluid.setAttribute("aria-selected", mode === "fluid" ? "true" : "false");
+          els.tabFourier.setAttribute("aria-selected", mode === "fourier" ? "true" : "false");
+          els.fluidPanel.hidden = mode !== "fluid";
+          els.fourierPanel.hidden = mode !== "fourier";
+          stopPlayback();
+          state.progress = 0;
+          state.revealed = false;
+          clearChoiceMarks();
+          syncScrub();
+          if (mode === "fourier" && (state.fourierDirty || !state.fourierReady)) {
+            computeFourier(); // フーリエはタブを開いてから計算
+            if (state.fourierReady) setStatus("輪郭抽出とFFTが完了。▶再生でエピサイクル描画が始まります", "gold");
+          } else {
+            drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, 0);
+            setStatus(mode === "fluid" ? "逆回しマーブル。▶再生で逆再生が始まります" : "フーリエ描画。▶再生でエピサイクル描画が始まります", "");
+          }
+        }
+
+        function markFluidDirty() {
+          state.fluidDirty = true;
+          if (state.fluidReady && !state.computing) {
+            els.computePct.textContent = "パラメタが変わりました。「攪拌を計算する」で再計算してください（いまの映像は前回の計算です）";
+          }
+        }
+
+        function init() {
+          els = {
+            canvas: $("wsCanvas"), scrub: $("wsScrub"), play: $("wsPlay"),
+            reveal: $("wsReveal"), bgm: $("wsBgm"), status: $("wsStatus"),
+            choices: $("wsChoices"), exportBtn: $("wsExport"), download: $("wsDownload"),
+            tabFluid: $("wsTabFluid"), tabFourier: $("wsTabFourier"),
+            fluidPanel: $("wsFluidPanel"), fourierPanel: $("wsFourierPanel"),
+            presets: $("wsPresets"), drop: $("wsDrop"), file: $("wsFile"),
+            threshold: $("wsThreshold"), thresholdVal: $("wsThresholdVal"),
+            text: $("wsText"), textApply: $("wsTextApply"), materialName: $("wsMaterialName"),
+            rot: $("wsRot"), rotVal: $("wsRotVal"), visc: $("wsVisc"), viscVal: $("wsViscVal"),
+            stirrers: $("wsStirrers"), stirrersVal: $("wsStirrersVal"),
+            strength: $("wsStrength"), strengthVal: $("wsStrengthVal"),
+            diffusion: $("wsDiffusion"), diffusionVal: $("wsDiffusionVal"),
+            grid: $("wsGrid"), seed: $("wsSeed"), seedDice: $("wsSeedDice"),
+            compute: $("wsCompute"), computeBar: $("wsComputeBar"), computePct: $("wsComputePct"),
+            terms: $("wsTerms"), termsVal: $("wsTermsVal"), growth: $("wsGrowth"),
+            loops: $("wsLoops"), loopsVal: $("wsLoopsVal"),
+            trail: $("wsTrail"), trailVal: $("wsTrailVal"), circles: $("wsCircles"),
+            fourierInfo: $("wsFourierInfo"), fourierCompute: $("wsFourierCompute"),
+            themes: $("wsThemes"), question: $("wsQuestion"),
+            choiceInputs: Array.prototype.slice.call(document.querySelectorAll(".ws-choice-input")),
+            correct: $("wsCorrect"), duration: $("wsDuration"), back: $("wsBack")
+          };
+
+          // テーマボタン
+          Object.keys(THEMES).forEach(function (key) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "ws-btn" + (key === state.theme ? " active" : "");
+            btn.textContent = THEMES[key].label;
+            btn.addEventListener("click", function () {
+              state.theme = key;
+              Array.prototype.forEach.call(els.themes.children, function (b) { b.classList.remove("active"); });
+              btn.classList.add("active");
+              refreshTint();
+              drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, state.progress);
+            });
+            els.themes.appendChild(btn);
+          });
+
+          renderChoiceButtons();
+          drawPreset("cat");
+          refreshTint();
+
+          els.back.addEventListener("click", closeWorkshop);
+          els.tabFluid.addEventListener("click", function () { setMode("fluid"); });
+          els.tabFourier.addEventListener("click", function () { setMode("fourier"); });
+
+          els.play.addEventListener("click", function () {
+            if (state.playing) { stopPlayback(); setStatus("一時停止中", "gold"); }
+            else startPlayback();
+          });
+          els.reveal.addEventListener("click", function () {
+            reveal();
+            setStatus("正解は「" + choiceTexts()[parseInt(els.correct.value, 10)] + "」でした！", "gold");
+          });
+          els.scrub.addEventListener("input", function () {
+            stopPlayback();
+            state.progress = parseFloat(els.scrub.value) / 1000;
+            state.revealed = state.progress >= 0.85;
+            drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, state.progress);
+            if (state.mode === "fourier") updateFourierInfo();
+          });
+          els.bgm.addEventListener("click", function () {
+            if (state.bgmEnabled && audio.ctx && audio.ctx.currentTime < (audio.endsAt || 0)) {
+              stopBgm();
+              state.bgmEnabled = false;
+            } else {
+              state.bgmEnabled = true;
+              scheduleBgm(durationSec(), 0);
+              setStatus("BGM試聴中（低弦ドローン＋合唱風パッド＋ティンパニ）", "");
+            }
+            els.bgm.textContent = state.bgmEnabled ? "BGM：ON（試聴）" : "BGM：OFF";
+            els.bgm.setAttribute("aria-pressed", state.bgmEnabled ? "true" : "false");
+          });
+          els.exportBtn.addEventListener("click", exportVideo);
+
+          // 素材：プリセット
+          els.presets.addEventListener("click", function (ev) {
+            var btn = ev.target.closest ? ev.target.closest("[data-preset]") : null;
+            if (!btn) return;
+            var key = btn.getAttribute("data-preset");
+            Array.prototype.forEach.call(els.presets.children, function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            uploadedImage = null;
+            drawPreset(key);
+            els.choiceInputs.forEach(function (input, i) { input.value = PRESETS[key].choices[i]; });
+            els.correct.value = "0";
+            renderChoiceButtons();
+            materialChanged(PRESETS[key].name + "（プリセット）");
+          });
+          // 素材：アップロード
+          function loadFile(file) {
+            if (!file || file.type.indexOf("image/") !== 0) {
+              setStatus("画像ファイルを選んでください", "bad");
+              return;
+            }
+            var url = URL.createObjectURL(file);
+            var img = new Image();
+            img.onload = function () {
+              uploadedImage = img;
+              Array.prototype.forEach.call(els.presets.children, function (b) { b.classList.remove("active"); });
+              extractFromImage(img);
+              materialChanged(file.name + "（アップロード）");
+              URL.revokeObjectURL(url);
+            };
+            img.onerror = function () {
+              setStatus("画像を読み込めませんでした", "bad");
+              URL.revokeObjectURL(url);
+            };
+            img.src = url;
+          }
+          els.file.addEventListener("change", function () {
+            if (els.file.files && els.file.files[0]) loadFile(els.file.files[0]);
+            els.file.value = "";
+          });
+          ["dragenter", "dragover"].forEach(function (name) {
+            els.drop.addEventListener(name, function (ev) {
+              ev.preventDefault(); els.drop.classList.add("drag");
+            });
+          });
+          ["dragleave", "drop"].forEach(function (name) {
+            els.drop.addEventListener(name, function (ev) {
+              ev.preventDefault(); els.drop.classList.remove("drag");
+            });
+          });
+          els.drop.addEventListener("drop", function (ev) {
+            var files = ev.dataTransfer && ev.dataTransfer.files;
+            if (files && files[0]) loadFile(files[0]);
+          });
+          els.threshold.addEventListener("input", function () {
+            els.thresholdVal.textContent = els.threshold.value;
+          });
+          els.threshold.addEventListener("change", function () {
+            if (uploadedImage) {
+              extractFromImage(uploadedImage);
+              materialChanged(state.materialName);
+            }
+          });
+          els.textApply.addEventListener("click", function () {
+            var text = els.text.value.trim();
+            if (!text) { setStatus("文字を入れてください", "bad"); return; }
+            uploadedImage = null;
+            Array.prototype.forEach.call(els.presets.children, function (b) { b.classList.remove("active"); });
+            drawTextMask(text);
+            els.choiceInputs[0].value = text;
+            els.correct.value = "0";
+            renderChoiceButtons();
+            materialChanged("文字「" + text + "」");
+          });
+
+          // 流体パラメタ表示
+          function syncFluidLabels() {
+            var prm = fluidParams();
+            els.rotVal.textContent = prm.rotations.toFixed(2) + " 回";
+            els.viscVal.textContent = (prm.viscosity < 10 ? prm.viscosity.toFixed(1) : Math.round(prm.viscosity)) + " mPa·s";
+            els.stirrersVal.textContent = prm.stirrers;
+            els.strengthVal.textContent = prm.strength.toFixed(2);
+            els.diffusionVal.textContent = Math.round(prm.diffusion * 100) + "%";
+          }
+          [els.rot, els.visc, els.stirrers, els.strength, els.diffusion].forEach(function (input) {
+            input.addEventListener("input", function () { syncFluidLabels(); markFluidDirty(); });
+          });
+          els.grid.addEventListener("change", markFluidDirty);
+          els.seed.addEventListener("change", markFluidDirty);
+          els.seedDice.addEventListener("click", function () {
+            els.seed.value = Math.floor(Math.random() * 100000);
+            markFluidDirty();
+          });
+          els.compute.addEventListener("click", function () { computeFluid(); });
+          syncFluidLabels();
+
+          // フーリエパラメタ
+          function syncFourierLabels() {
+            els.termsVal.textContent = els.terms.value;
+            els.loopsVal.textContent = els.loops.value;
+            els.trailVal.textContent = els.trail.value + "%";
+          }
+          [els.terms, els.loops, els.trail].forEach(function (input) {
+            input.addEventListener("input", function () {
+              syncFourierLabels();
+              updateFourierInfo();
+              if (state.mode === "fourier") {
+                drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, state.progress);
+              }
+            });
+          });
+          els.growth.addEventListener("change", function () {
+            updateFourierInfo();
+            if (state.mode === "fourier") {
+              drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, state.progress);
+            }
+          });
+          els.circles.addEventListener("click", function () {
+            state.showCircles = !state.showCircles;
+            els.circles.classList.toggle("active", state.showCircles);
+            els.circles.textContent = state.showCircles ? "表示中" : "非表示";
+            els.circles.setAttribute("aria-pressed", state.showCircles ? "true" : "false");
+            if (state.mode === "fourier") {
+              drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, state.progress);
+            }
+          });
+          els.fourierCompute.addEventListener("click", function () {
+            if (computeFourier()) setStatus("輪郭抽出とFFTが完了しました", "good");
+          });
+          syncFourierLabels();
+
+          // 共通：問い・選択肢の編集
+          els.question.addEventListener("input", function () {
+            drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, state.progress);
+          });
+          els.choiceInputs.forEach(function (input) {
+            input.addEventListener("input", function () {
+              renderChoiceButtons();
+              drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, state.progress);
+            });
+          });
+          els.correct.addEventListener("change", function () {
+            clearChoiceMarks();
+            drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, state.progress);
+          });
+
+          drawScene(els.canvas.getContext("2d"), els.canvas.width, els.canvas.height, 0);
+          computeFluid(); // 開いた直後に既定素材（猫）で攪拌計算を開始
+        }
+
+        function openWorkshop(ev) {
+          if (ev) ev.preventDefault();
+          section.hidden = false;
+          document.body.classList.add("ws-open");
+          window.scrollTo(0, 0);
+          if (!initialized) {
+            initialized = true;
+            init();
+          } else if (state.mode === "fluid" && !state.fluidReady && !state.computing) {
+            computeFluid(); // 計算中に戻っていたら開き直しで再計算
+          }
+        }
+        function closeWorkshop() {
+          stopPlayback();
+          stopBgm();
+          state.computeToken++; // 計算中なら打ち切る
+          state.computing = false;
+          if (els.compute) els.compute.disabled = false;
+          section.hidden = true;
+          document.body.classList.remove("ws-open");
+          card.scrollIntoView({ block: "center" });
+        }
+
+        card.addEventListener("click", openWorkshop);
+      })();
+    </script>
+  </body>
+</html>
